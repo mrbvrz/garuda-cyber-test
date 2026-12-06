@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@plugin "daisyui/theme" {
+  name: "cukup-terang";
+  color-scheme: light;
+  --color-base-100: #faf8f5;
+  --color-base-200: #ffffff;
+  --color-base-300: #f2efe9;
+  --color-base-content: #2c2825;
+  --color-primary: #d96b27;
+  --color-primary-content: #faf8f5;
+  --color-secondary: #784bb8;
+  --color-secondary-content: #faf8f5;
+  --color-accent: #1e7e80;
+  --color-accent-content: #faf8f5;
+  --color-neutral: #2c2825;
+  --color-neutral-content: #faf8f5;
+  --color-info: #247d8a;
+  --color-info-content: #faf8f5;
+  --color-success: #2e8540;
+  --color-success-content: #faf8f5;
+  --color-warning: #c47214;
+  --color-warning-content: #faf8f5;
+  --color-error: #d2434a;
+  --color-error-content: #faf8f5;
+  --radius-selector: 0.625rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+  name: "cukup-kopi";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #161413;
+  --color-base-200: #1e1b19;
+  --color-base-300: #11100e;
+  --color-base-content: #e0d8d0;
+  --color-primary: #e87d4b;
+  --color-primary-content: #161413;
+  --color-secondary: #b8969e;
+  --color-secondary-content: #161413;
+  --color-accent: #5e9ea0;
+  --color-accent-content: #161413;
+  --color-neutral: #11100e;
+  --color-neutral-content: #e0d8d0;
+  --color-info: #5e9ea0;
+  --color-info-content: #11100e;
+  --color-success: #7dae72;
+  --color-success-content: #11100e;
+  --color-warning: #cca062;
+  --color-warning-content: #11100e;
+  --color-error: #d25c54;
+  --color-error-content: #11100e;
+  --radius-selector: 0.625rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-uncut-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-headline: var(--font-headline), ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: var(--font-uncut-sans), ui-sans-serif, system-ui, sans-serif;
+  --default-mono-font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  h1 {
+    font-family: var(--font-headline), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 400;
+  }
+
+  h2,
+  h3 {
+    font-family: var(--font-sans);
+    font-weight: 500;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-primary) 22%, transparent);
+    color: var(--color-base-content);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-primary);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@utility dashboard-inset-panel {
+  box-shadow: 0 18px 42px -28px color-mix(in oklab, var(--color-base-content) 24%, transparent);
+}
+
+@utility dashboard-nav-active {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-base-200) 70%, transparent),
+    0 2px 8px -4px color-mix(in oklab, var(--color-base-content) 18%, transparent);
+}
+
+@utility dashboard-header-wash {
+  background: radial-gradient(
+    ellipse 85% 95% at 50% -15%,
+    color-mix(in oklab, var(--color-primary) 18%, transparent),
+    color-mix(in oklab, var(--color-primary) 5%, transparent) 48%,
+    transparent 76%
+  );
+}
+
+@utility dashboard-highlight-surface {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-primary) 14%, var(--color-base-200)) 0%,
+    color-mix(in oklab, var(--color-primary) 6%, var(--color-base-200)) 52%,
+    var(--color-base-200) 100%
+  );
+}
+
+@utility modal-surface {
+  --modal-tint: var(--color-primary);
+  background:
+    radial-gradient(125% 100% at 100% 0%, color-mix(in oklab, var(--modal-tint) 16%, transparent) 0%, transparent 60%),
+    radial-gradient(90% 75% at 0% 100%, color-mix(in oklab, var(--color-base-content) 8%, transparent) 0%, transparent 60%),
+    linear-gradient(155deg, color-mix(in oklab, var(--modal-tint) 7%, var(--color-base-100)) 0%, var(--color-base-200) 48%, var(--color-base-100) 100%);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--modal-tint) 30%, transparent), transparent);
+  }
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop,
+[popover]::backdrop {
+  overscroll-behavior: contain;
+  backdrop-filter: blur(8px);
+  background-color: rgb(17 16 14 / 0.48);
+  overflow: hidden;
+}
+
+/* DaisyUI 5 menyembunyikan .modal::backdrop; terapkan blur langsung di layer terbuka tanpa manual vendor prefix agar LightningCSS mempertahankan backdrop-filter standar */
+.modal:is(.modal-open, [open], :target, :popover-open),
+.modal-toggle:checked + .modal {
+  backdrop-filter: blur(8px);
+  background-color: rgb(17 16 14 / 0.48);
+}
+
+::view-transition-old(root) {
+  mix-blend-mode: normal;
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  z-index: 9999;
+  animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) both theme-radial-reveal;
+}
+
+@keyframes theme-radial-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-reveal-x, 50%) var(--theme-reveal-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-reveal-r, 150vmax) at var(--theme-reveal-x, 50%) var(--theme-reveal-y, 50%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+html.theme-color-fade,
+html.theme-color-fade *,
+html.theme-color-fade ::before,
+html.theme-color-fade ::after {
+  transition:
+    background-color 0.26s,
+    color 0.26s,
+    border-color 0.26s,
+    fill 0.26s,
+    stroke 0.26s !important;
+}

@@ -1,0 +1,76 @@
+# Full stack: PostgreSQL + Laravel (FrankenPHP) + Next.js
+# Usage: cp .env.example .env && docker compose up --build
+
+services:
+  database:
+    image: postgres:16-alpine
+    command: ["postgres", "-c", "max_connections=250", "-c", "shared_buffers=256MB"]
+    environment:
+      POSTGRES_DB: hsr_blog
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${DB_FORWARD_PORT:-5433}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d hsr_blog"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./laravel
+    environment:
+      APP_KEY: ${APP_KEY:-}
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      SANCTUM_STATEFUL_DOMAINS: ${SANCTUM_STATEFUL_DOMAINS:-localhost:3000,127.0.0.1:3000}
+      DB_CONNECTION: pgsql
+      DB_HOST: database
+      DB_PORT: 5432
+      DB_DATABASE: hsr_blog
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      RUN_SEEDER: ${RUN_SEEDER:-true}
+      OCTANE_SERVER: frankenphp
+      SESSION_DRIVER: ${SESSION_DRIVER:-cookie}
+      CACHE_STORE: ${CACHE_STORE:-apcu}
+      BCRYPT_ROUNDS: ${BCRYPT_ROUNDS:-9}
+      SANCTUM_LAST_USED_AT: ${SANCTUM_LAST_USED_AT:-false}
+      DB_PERSISTENT: ${DB_PERSISTENT:-true}
+      MAIL_MAILER: ${MAIL_MAILER:-resend}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_ENCRYPTION: ${MAIL_ENCRYPTION:-tls}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-no-reply@hsrtech.id}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-HSRTECH Blog}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - uploads:/app/storage/app/public
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./nextjs
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api}
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:

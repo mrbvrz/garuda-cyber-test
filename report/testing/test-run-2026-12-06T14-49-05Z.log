@@ -1,0 +1,743 @@
+[14:49:06] =========================================
+[14:49:06] 🚀 Starting Full Test Suite
+[14:49:06] =========================================
+[14:49:06] Timestamp: 2026-12-06T14:49:05Z
+[14:49:06] Project: /Users/hasansuryaman/garuda-cyber-test
+[14:49:06] Reports: /Users/hasansuryaman/garuda-cyber-test/report/testing
+[14:49:06] Checking prerequisites...
+[14:49:06] ✅ Prerequisites check complete
+[14:49:06] Starting required services...
+[14:49:06] ✅ Laravel backend is running
+[14:49:06] ✅ Next.js frontend is running
+[14:49:06] 🧪 Running Backend Tests (Pest PHP)...
+{"tool":"pest","result":"passed","tests":44,"passed":44,"assertions":279,"duration_ms":1060}
+[14:49:07] ✅ Backend tests completed
+[14:49:07] 🎭 Running Frontend E2E Tests (Playwright)...
+🔧 Starting Playwright global setup...
+⏳ Waiting for backend at http://localhost:8000...
+⏳ Waiting for frontend at http://localhost:3000...
+✅ Global setup complete
+
+Running 22 tests using 1 worker
+
+  ✓   1 [chromium] › tests/admin-users-and-history.spec.ts:14:3 › Admin User Management, History Logs & RBAC › admin can view, search, filter, invite, and delete disposable user on /dashboard/users, and view /dashboard/history (4.8s)
+  ✓   2 [chromium] › tests/admin-users-and-history.spec.ts:78:3 › Admin User Management, History Logs & RBAC › non-admin author cannot access /dashboard/users or /dashboard/history and sidebar hides admin links (2.6s)
+  ✓   3 [chromium] › tests/auth.spec.ts:14:3 › Complete Auth Flow & SWR Revalidation › register -> login -> dashboard SWR -> logout clears cache (3.6s)
+  ✓   4 [chromium] › tests/auth.spec.ts:97:3 › Complete Auth Flow & SWR Revalidation › auth left panel auto-advances with indicator-only bottom-right pills and resets validation on route return (7.2s)
+  ✓   5 [chromium] › tests/auth.spec.ts:177:3 › Error Handling: Validation & Rate Limit › displays 422 validation error from Laravel without crashing SWR (932ms)
+  ✓   6 [chromium] › tests/auth.spec.ts:200:3 › Error Handling: Validation & Rate Limit › displays 429 rate limit error cleanly without runtime crash (1.9s)
+  ✓   7 [chromium] › tests/auth.spec.ts:231:3 › Route Protection & Session Expiry › redirects to login when accessing dashboard without auth (1.1s)
+  ✓   8 [chromium] › tests/auth.spec.ts:240:3 › Route Protection & Session Expiry › redirects to login without infinite revalidation loop when token becomes invalid (1.2s)
+  ✓   9 [chromium] › tests/auth.spec.ts:262:3 › Cookie & Storage Security Audit › sanctum csrf-cookie sets XSRF-TOKEN and no passwords are stored in browser storage (906ms)
+  ✓  10 [chromium] › tests/auth.spec.ts:299:3 › SWR Focus Revalidation › focus event triggers SWR revalidation without runtime errors (1.6s)
+  ✓  11 [chromium] › tests/auth.spec.ts:322:3 › Editorial UI & Visibility Rules › public /posts only shows published articles and matches dashboard theme (569ms)
+  ✓  12 [chromium] › tests/auth.spec.ts:331:3 › Editorial UI & Visibility Rules › /dashboard/posts supports column sorting, unclipped white filter menu, and no indicator chips (2.1s)
+  ✓  13 [chromium] › tests/auth.spec.ts:375:3 › Editorial UI & Visibility Rules › /dashboard/posts/create renders updated editor layout, subtitle, and conditional schedule (5.2s)
+  ✓  14 [chromium] › tests/dashboard-overview-and-profile.spec.ts:65:3 › Dashboard Overview, Global Search, About & Profile › dashboard overview renders KPI cards, charts, global search modal, sidebar toggle, and about/404 routes (3.3s)
+  ✓  15 [chromium] › tests/dashboard-overview-and-profile.spec.ts:101:3 › Dashboard Overview, Global Search, About & Profile › /dashboard/profile supports bio update/restore, tab switching, password validation, and login history (1.5s)
+  ✓  16 [chromium] › tests/dashboard-overview-and-profile.spec.ts:152:3 › Dashboard Overview, Global Search, About & Profile › /dashboard/profile can upload, crop 1:1, save, and reset avatar image without CSP errors (1.5s)
+  ✓  17 [chromium] › tests/posts-editorial-full.spec.ts:65:3 › Full Editorial Lifecycle, Editor Modes, Preview & RBAC › create published article with HTML toggle + metadata -> verify on /posts -> schedule -> preview -> delete (5.3s)
+  ✓  18 [chromium] › tests/posts-editorial-full.spec.ts:173:3 › Full Editorial Lifecycle, Editor Modes, Preview & RBAC › non-owner author receives 403 when trying to edit another author post but can open read-only preview, and 404 for missing post (1.6s)
+  ✘  19 [chromium] › tests/public-and-recovery.spec.ts:6:3 › Public Journal & Recovery Pages › root / renders 1-page full-screen home without footer or blog list, and /posts serves published archive (5.5s)
+  ✓  20 [chromium] › tests/public-and-recovery.spec.ts:62:3 › Public Journal & Recovery Pages › /posts/999999 displays 404 article not found state cleanly (1.1s)
+  ✓  21 [chromium] › tests/public-and-recovery.spec.ts:68:3 › Public Journal & Recovery Pages › /forget-password handles validation and shows confirmation state on valid email (1.8s)
+  ✓  22 [chromium] › tests/public-and-recovery.spec.ts:96:3 › Public Journal & Recovery Pages › /reset-password and /activate-account handle missing or invalid tokens gracefully (640ms)
+🧹 Starting Playwright global teardown...
+📊 Test artifacts in /Users/hasansuryaman/garuda-cyber-test/tests/E2E/test-results: [
+  'public-and-recovery-Public-8c8ee-ts-serves-published-archive-chromium'
+]
+✅ Global teardown complete
+
+
+  1) [chromium] › tests/public-and-recovery.spec.ts:6:3 › Public Journal & Recovery Pages › root / renders 1-page full-screen home without footer or blog list, and /posts serves published archive 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.dashboard-header-wash')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.dashboard-header-wash') with timeout 5000ms
+      - waiting for locator('.dashboard-header-wash')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      18 |     await expect(page.locator('article')).toHaveCount(0);
+      19 |     await expect(page.locator('.dashboard-inset-panel')).toHaveCount(0);
+    > 20 |     await expect(page.locator('.dashboard-header-wash')).toHaveCount(0);
+         |                                                          ^
+      21 |
+      22 |     // Navigate from single-page Beranda CTA to /posts blog list
+      23 |     await page.getByRole('link', { name: 'Jelajahi Artikel' }).click();
+        at /Users/hasansuryaman/garuda-cyber-test/tests/E2E/tests/public-and-recovery.spec.ts:20:58
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/public-and-recovery-Public-8c8ee-ts-serves-published-archive-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/public-and-recovery-Public-8c8ee-ts-serves-published-archive-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/public-and-recovery-Public-8c8ee-ts-serves-published-archive-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/public-and-recovery.spec.ts:6:3 › Public Journal & Recovery Pages › root / renders 1-page full-screen home without footer or blog list, and /posts serves published archive 
+  21 passed (58.1s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report ../../test-results/playwright-report[39m
+[36m[39m
+[14:50:06] ✅ Frontend E2E tests completed
+[14:50:06] ⚡ Running Performance Tests (k6)...
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: tests/Performance/load-test.js
+        output: json (test-results/k6-results.json)
+
+     scenarios: (100.00%) 1 scenario, 500 max VUs, 3m10s max duration (incl. graceful stop):
+              * ramping_and_spike: Up to 500 looping VUs for 3m0s over 7 stages (gracefulRampDown: 10s, gracefulStop: 30s)
+
+
+running (0m00.9s), 011/500 VUs, 0 complete and 0 interrupted iterations
+ramping_and_spike   [   1% ] 011/500 VUs  0m00.9s/3m00.0s
+
+running (0m01.9s), 013/500 VUs, 10 complete and 0 interrupted iterations
+ramping_and_spike   [   1% ] 013/500 VUs  0m01.9s/3m00.0s
+
+running (0m02.9s), 015/500 VUs, 12 complete and 0 interrupted iterations
+ramping_and_spike   [   2% ] 015/500 VUs  0m02.9s/3m00.0s
+
+running (0m03.9s), 017/500 VUs, 25 complete and 0 interrupted iterations
+ramping_and_spike   [   2% ] 017/500 VUs  0m03.9s/3m00.0s
+
+running (0m04.9s), 019/500 VUs, 29 complete and 0 interrupted iterations
+ramping_and_spike   [   3% ] 019/500 VUs  0m04.9s/3m00.0s
+
+running (0m05.9s), 021/500 VUs, 45 complete and 0 interrupted iterations
+ramping_and_spike   [   3% ] 021/500 VUs  0m05.9s/3m00.0s
+
+running (0m06.9s), 023/500 VUs, 60 complete and 0 interrupted iterations
+ramping_and_spike   [   4% ] 023/500 VUs  0m06.9s/3m00.0s
+
+running (0m07.9s), 025/500 VUs, 68 complete and 0 interrupted iterations
+ramping_and_spike   [   4% ] 025/500 VUs  0m07.9s/3m00.0s
+
+running (0m08.9s), 027/500 VUs, 87 complete and 0 interrupted iterations
+ramping_and_spike   [   5% ] 027/500 VUs  0m08.9s/3m00.0s
+
+running (0m09.9s), 029/500 VUs, 97 complete and 0 interrupted iterations
+ramping_and_spike   [   6% ] 029/500 VUs  0m09.9s/3m00.0s
+
+running (0m10.9s), 031/500 VUs, 119 complete and 0 interrupted iterations
+ramping_and_spike   [   6% ] 031/500 VUs  0m10.9s/3m00.0s
+
+running (0m11.9s), 033/500 VUs, 139 complete and 0 interrupted iterations
+ramping_and_spike   [   7% ] 033/500 VUs  0m11.9s/3m00.0s
+
+running (0m12.9s), 035/500 VUs, 154 complete and 0 interrupted iterations
+ramping_and_spike   [   7% ] 035/500 VUs  0m12.9s/3m00.0s
+
+running (0m13.9s), 037/500 VUs, 180 complete and 0 interrupted iterations
+ramping_and_spike   [   8% ] 037/500 VUs  0m13.9s/3m00.0s
+
+running (0m14.9s), 039/500 VUs, 195 complete and 0 interrupted iterations
+ramping_and_spike   [   8% ] 039/500 VUs  0m14.9s/3m00.0s
+
+running (0m15.9s), 041/500 VUs, 224 complete and 0 interrupted iterations
+ramping_and_spike   [   9% ] 041/500 VUs  0m15.9s/3m00.0s
+
+running (0m16.9s), 043/500 VUs, 252 complete and 0 interrupted iterations
+ramping_and_spike   [   9% ] 043/500 VUs  0m16.9s/3m00.0s
+
+running (0m17.9s), 045/500 VUs, 271 complete and 0 interrupted iterations
+ramping_and_spike   [  10% ] 045/500 VUs  0m17.9s/3m00.0s
+
+running (0m18.9s), 047/500 VUs, 305 complete and 0 interrupted iterations
+ramping_and_spike   [  11% ] 047/500 VUs  0m18.9s/3m00.0s
+
+running (0m19.9s), 049/500 VUs, 325 complete and 0 interrupted iterations
+ramping_and_spike   [  11% ] 049/500 VUs  0m19.9s/3m00.0s
+
+running (0m20.9s), 051/500 VUs, 360 complete and 0 interrupted iterations
+ramping_and_spike   [  12% ] 051/500 VUs  0m20.9s/3m00.0s
+
+running (0m21.9s), 053/500 VUs, 398 complete and 0 interrupted iterations
+ramping_and_spike   [  12% ] 053/500 VUs  0m21.9s/3m00.0s
+
+running (0m22.9s), 054/500 VUs, 421 complete and 0 interrupted iterations
+ramping_and_spike   [  13% ] 054/500 VUs  0m22.9s/3m00.0s
+
+running (0m23.9s), 056/500 VUs, 459 complete and 0 interrupted iterations
+ramping_and_spike   [  13% ] 056/500 VUs  0m23.9s/3m00.0s
+
+running (0m24.9s), 058/500 VUs, 494 complete and 0 interrupted iterations
+ramping_and_spike   [  14% ] 058/500 VUs  0m24.9s/3m00.0s
+
+running (0m25.9s), 059/500 VUs, 521 complete and 0 interrupted iterations
+ramping_and_spike   [  14% ] 059/500 VUs  0m25.9s/3m00.0s
+
+running (0m26.9s), 061/500 VUs, 565 complete and 0 interrupted iterations
+ramping_and_spike   [  15% ] 061/500 VUs  0m26.9s/3m00.0s
+
+running (0m27.9s), 063/500 VUs, 590 complete and 0 interrupted iterations
+ramping_and_spike   [  16% ] 063/500 VUs  0m27.9s/3m00.0s
+
+running (0m28.9s), 064/500 VUs, 634 complete and 0 interrupted iterations
+ramping_and_spike   [  16% ] 064/500 VUs  0m28.9s/3m00.0s
+
+running (0m29.9s), 066/500 VUs, 683 complete and 0 interrupted iterations
+ramping_and_spike   [  17% ] 066/500 VUs  0m29.9s/3m00.0s
+
+running (0m30.9s), 068/500 VUs, 710 complete and 0 interrupted iterations
+ramping_and_spike   [  17% ] 068/500 VUs  0m30.9s/3m00.0s
+
+running (0m31.9s), 069/500 VUs, 761 complete and 0 interrupted iterations
+ramping_and_spike   [  18% ] 069/500 VUs  0m31.9s/3m00.0s
+
+running (0m32.9s), 071/500 VUs, 794 complete and 0 interrupted iterations
+ramping_and_spike   [  18% ] 071/500 VUs  0m32.9s/3m00.0s
+
+running (0m33.9s), 073/500 VUs, 832 complete and 0 interrupted iterations
+ramping_and_spike   [  19% ] 073/500 VUs  0m33.9s/3m00.0s
+
+running (0m34.9s), 074/500 VUs, 893 complete and 0 interrupted iterations
+ramping_and_spike   [  19% ] 074/500 VUs  0m34.9s/3m00.0s
+
+running (0m35.9s), 076/500 VUs, 920 complete and 0 interrupted iterations
+ramping_and_spike   [  20% ] 076/500 VUs  0m35.9s/3m00.0s
+
+running (0m36.9s), 078/500 VUs, 977 complete and 0 interrupted iterations
+ramping_and_spike   [  21% ] 078/500 VUs  0m36.9s/3m00.0s
+
+running (0m37.9s), 079/500 VUs, 1031 complete and 0 interrupted iterations
+ramping_and_spike   [  21% ] 079/500 VUs  0m37.9s/3m00.0s
+
+running (0m38.9s), 081/500 VUs, 1062 complete and 0 interrupted iterations
+ramping_and_spike   [  22% ] 081/500 VUs  0m38.9s/3m00.0s
+
+running (0m39.9s), 083/500 VUs, 1131 complete and 0 interrupted iterations
+ramping_and_spike   [  22% ] 083/500 VUs  0m39.9s/3m00.0s
+
+running (0m40.9s), 084/500 VUs, 1160 complete and 0 interrupted iterations
+ramping_and_spike   [  23% ] 084/500 VUs  0m40.9s/3m00.0s
+
+running (0m41.9s), 086/500 VUs, 1221 complete and 0 interrupted iterations
+ramping_and_spike   [  23% ] 086/500 VUs  0m41.9s/3m00.0s
+
+running (0m42.9s), 088/500 VUs, 1289 complete and 0 interrupted iterations
+ramping_and_spike   [  24% ] 088/500 VUs  0m42.9s/3m00.0s
+
+running (0m43.9s), 089/500 VUs, 1314 complete and 0 interrupted iterations
+ramping_and_spike   [  24% ] 089/500 VUs  0m43.9s/3m00.0s
+
+running (0m44.9s), 091/500 VUs, 1391 complete and 0 interrupted iterations
+ramping_and_spike   [  25% ] 091/500 VUs  0m44.9s/3m00.0s
+
+running (0m45.9s), 093/500 VUs, 1403 complete and 0 interrupted iterations
+ramping_and_spike   [  26% ] 093/500 VUs  0m45.9s/3m00.0s
+
+running (0m46.9s), 094/500 VUs, 1489 complete and 0 interrupted iterations
+ramping_and_spike   [  26% ] 094/500 VUs  0m46.9s/3m00.0s
+
+running (0m47.9s), 096/500 VUs, 1519 complete and 0 interrupted iterations
+ramping_and_spike   [  27% ] 096/500 VUs  0m47.9s/3m00.0s
+
+running (0m48.9s), 098/500 VUs, 1590 complete and 0 interrupted iterations
+ramping_and_spike   [  27% ] 098/500 VUs  0m48.9s/3m00.0s
+
+running (0m49.9s), 099/500 VUs, 1660 complete and 0 interrupted iterations
+ramping_and_spike   [  28% ] 099/500 VUs  0m49.9s/3m00.0s
+
+running (0m50.9s), 118/500 VUs, 1696 complete and 0 interrupted iterations
+ramping_and_spike   [  28% ] 118/500 VUs  0m50.9s/3m00.0s
+
+running (0m51.9s), 138/500 VUs, 1789 complete and 0 interrupted iterations
+ramping_and_spike   [  29% ] 138/500 VUs  0m51.9s/3m00.0s
+
+running (0m52.9s), 158/500 VUs, 1856 complete and 0 interrupted iterations
+ramping_and_spike   [  29% ] 158/500 VUs  0m52.9s/3m00.0s
+
+running (0m53.9s), 178/500 VUs, 1940 complete and 0 interrupted iterations
+ramping_and_spike   [  30% ] 178/500 VUs  0m53.9s/3m00.0s
+
+running (0m54.9s), 198/500 VUs, 2009 complete and 0 interrupted iterations
+ramping_and_spike   [  31% ] 198/500 VUs  0m54.9s/3m00.0s
+
+running (0m55.9s), 218/500 VUs, 2103 complete and 0 interrupted iterations
+ramping_and_spike   [  31% ] 218/500 VUs  0m55.9s/3m00.0s
+
+running (0m56.9s), 238/500 VUs, 2126 complete and 0 interrupted iterations
+ramping_and_spike   [  32% ] 238/500 VUs  0m56.9s/3m00.0s
+
+running (0m57.9s), 258/500 VUs, 2174 complete and 0 interrupted iterations
+ramping_and_spike   [  32% ] 258/500 VUs  0m57.9s/3m00.0s
+
+running (0m58.9s), 278/500 VUs, 2276 complete and 0 interrupted iterations
+ramping_and_spike   [  33% ] 278/500 VUs  0m58.9s/3m00.0s
+
+running (0m59.9s), 298/500 VUs, 2360 complete and 0 interrupted iterations
+ramping_and_spike   [  33% ] 298/500 VUs  0m59.9s/3m00.0s
+
+running (1m00.9s), 318/500 VUs, 2467 complete and 0 interrupted iterations
+ramping_and_spike   [  34% ] 318/500 VUs  1m00.9s/3m00.0s
+
+running (1m01.9s), 338/500 VUs, 2582 complete and 0 interrupted iterations
+ramping_and_spike   [  34% ] 338/500 VUs  1m01.9s/3m00.0s
+
+running (1m02.9s), 358/500 VUs, 2675 complete and 0 interrupted iterations
+ramping_and_spike   [  35% ] 358/500 VUs  1m02.9s/3m00.0s
+
+running (1m03.9s), 378/500 VUs, 2780 complete and 0 interrupted iterations
+ramping_and_spike   [  36% ] 378/500 VUs  1m03.9s/3m00.0s
+
+running (1m04.9s), 398/500 VUs, 2840 complete and 0 interrupted iterations
+ramping_and_spike   [  36% ] 398/500 VUs  1m04.9s/3m00.0s
+
+running (1m05.9s), 418/500 VUs, 2912 complete and 0 interrupted iterations
+ramping_and_spike   [  37% ] 418/500 VUs  1m05.9s/3m00.0s
+
+running (1m06.9s), 438/500 VUs, 2987 complete and 0 interrupted iterations
+ramping_and_spike   [  37% ] 438/500 VUs  1m06.9s/3m00.0s
+
+running (1m07.9s), 458/500 VUs, 3070 complete and 0 interrupted iterations
+ramping_and_spike   [  38% ] 458/500 VUs  1m07.9s/3m00.0s
+
+running (1m08.9s), 478/500 VUs, 3187 complete and 0 interrupted iterations
+ramping_and_spike   [  38% ] 478/500 VUs  1m08.9s/3m00.0s
+
+running (1m09.9s), 498/500 VUs, 3272 complete and 0 interrupted iterations
+ramping_and_spike   [  39% ] 498/500 VUs  1m09.9s/3m00.0s
+
+running (1m10.9s), 500/500 VUs, 3375 complete and 0 interrupted iterations
+ramping_and_spike   [  39% ] 500/500 VUs  1m10.9s/3m00.0s
+
+running (1m11.9s), 500/500 VUs, 3497 complete and 0 interrupted iterations
+ramping_and_spike   [  40% ] 500/500 VUs  1m11.9s/3m00.0s
+
+running (1m12.9s), 500/500 VUs, 3651 complete and 0 interrupted iterations
+ramping_and_spike   [  41% ] 500/500 VUs  1m12.9s/3m00.0s
+
+running (1m13.9s), 500/500 VUs, 3796 complete and 0 interrupted iterations
+ramping_and_spike   [  41% ] 500/500 VUs  1m13.9s/3m00.0s
+
+running (1m14.9s), 500/500 VUs, 4117 complete and 0 interrupted iterations
+ramping_and_spike   [  42% ] 500/500 VUs  1m14.9s/3m00.0s
+
+running (1m15.9s), 500/500 VUs, 4208 complete and 0 interrupted iterations
+ramping_and_spike   [  42% ] 500/500 VUs  1m15.9s/3m00.0s
+
+running (1m16.9s), 500/500 VUs, 4447 complete and 0 interrupted iterations
+ramping_and_spike   [  43% ] 500/500 VUs  1m16.9s/3m00.0s
+
+running (1m17.9s), 500/500 VUs, 4653 complete and 0 interrupted iterations
+ramping_and_spike   [  43% ] 500/500 VUs  1m17.9s/3m00.0s
+
+running (1m18.9s), 500/500 VUs, 4927 complete and 0 interrupted iterations
+ramping_and_spike   [  44% ] 500/500 VUs  1m18.9s/3m00.0s
+
+running (1m19.9s), 500/500 VUs, 5140 complete and 0 interrupted iterations
+ramping_and_spike   [  44% ] 500/500 VUs  1m19.9s/3m00.0s
+
+running (1m20.9s), 500/500 VUs, 5458 complete and 0 interrupted iterations
+ramping_and_spike   [  45% ] 500/500 VUs  1m20.9s/3m00.0s
+
+running (1m21.9s), 500/500 VUs, 5654 complete and 0 interrupted iterations
+ramping_and_spike   [  46% ] 500/500 VUs  1m21.9s/3m00.0s
+
+running (1m22.9s), 500/500 VUs, 5930 complete and 0 interrupted iterations
+ramping_and_spike   [  46% ] 500/500 VUs  1m22.9s/3m00.0s
+
+running (1m23.9s), 500/500 VUs, 6174 complete and 0 interrupted iterations
+ramping_and_spike   [  47% ] 500/500 VUs  1m23.9s/3m00.0s
+
+running (1m24.9s), 500/500 VUs, 6379 complete and 0 interrupted iterations
+ramping_and_spike   [  47% ] 500/500 VUs  1m24.9s/3m00.0s
+
+running (1m25.9s), 500/500 VUs, 6607 complete and 0 interrupted iterations
+ramping_and_spike   [  48% ] 500/500 VUs  1m25.9s/3m00.0s
+
+running (1m26.9s), 500/500 VUs, 6747 complete and 0 interrupted iterations
+ramping_and_spike   [  48% ] 500/500 VUs  1m26.9s/3m00.0s
+
+running (1m27.9s), 500/500 VUs, 7053 complete and 0 interrupted iterations
+ramping_and_spike   [  49% ] 500/500 VUs  1m27.9s/3m00.0s
+
+running (1m28.9s), 500/500 VUs, 7316 complete and 0 interrupted iterations
+ramping_and_spike   [  49% ] 500/500 VUs  1m28.9s/3m00.0s
+
+running (1m29.9s), 500/500 VUs, 7628 complete and 0 interrupted iterations
+ramping_and_spike   [  50% ] 500/500 VUs  1m29.9s/3m00.0s
+
+running (1m30.9s), 500/500 VUs, 7891 complete and 0 interrupted iterations
+ramping_and_spike   [  51% ] 500/500 VUs  1m30.9s/3m00.0s
+
+running (1m31.9s), 500/500 VUs, 8207 complete and 0 interrupted iterations
+ramping_and_spike   [  51% ] 500/500 VUs  1m31.9s/3m00.0s
+
+running (1m33.0s), 500/500 VUs, 8451 complete and 0 interrupted iterations
+ramping_and_spike   [  52% ] 500/500 VUs  1m32.9s/3m00.0s
+
+running (1m33.9s), 500/500 VUs, 8705 complete and 0 interrupted iterations
+ramping_and_spike   [  52% ] 500/500 VUs  1m33.9s/3m00.0s
+
+running (1m34.9s), 500/500 VUs, 8713 complete and 0 interrupted iterations
+ramping_and_spike   [  53% ] 500/500 VUs  1m34.9s/3m00.0s
+
+running (1m35.9s), 500/500 VUs, 9007 complete and 0 interrupted iterations
+ramping_and_spike   [  53% ] 500/500 VUs  1m35.9s/3m00.0s
+
+running (1m36.9s), 500/500 VUs, 9212 complete and 0 interrupted iterations
+ramping_and_spike   [  54% ] 500/500 VUs  1m36.9s/3m00.0s
+
+running (1m37.9s), 500/500 VUs, 9461 complete and 0 interrupted iterations
+ramping_and_spike   [  54% ] 500/500 VUs  1m37.9s/3m00.0s
+
+running (1m38.9s), 500/500 VUs, 9726 complete and 0 interrupted iterations
+ramping_and_spike   [  55% ] 500/500 VUs  1m38.9s/3m00.0s
+
+running (1m39.9s), 500/500 VUs, 9941 complete and 0 interrupted iterations
+ramping_and_spike   [  56% ] 500/500 VUs  1m39.9s/3m00.0s
+
+running (1m40.9s), 500/500 VUs, 10283 complete and 0 interrupted iterations
+ramping_and_spike   [  56% ] 500/500 VUs  1m40.9s/3m00.0s
+
+running (1m41.9s), 500/500 VUs, 10411 complete and 0 interrupted iterations
+ramping_and_spike   [  57% ] 500/500 VUs  1m41.9s/3m00.0s
+
+running (1m42.9s), 500/500 VUs, 10794 complete and 0 interrupted iterations
+ramping_and_spike   [  57% ] 500/500 VUs  1m42.9s/3m00.0s
+
+running (1m43.9s), 500/500 VUs, 11004 complete and 0 interrupted iterations
+ramping_and_spike   [  58% ] 500/500 VUs  1m43.9s/3m00.0s
+
+running (1m45.0s), 500/500 VUs, 11336 complete and 0 interrupted iterations
+ramping_and_spike   [  58% ] 500/500 VUs  1m44.9s/3m00.0s
+
+running (1m45.9s), 500/500 VUs, 11512 complete and 0 interrupted iterations
+ramping_and_spike   [  59% ] 500/500 VUs  1m45.9s/3m00.0s
+
+running (1m46.9s), 500/500 VUs, 11837 complete and 0 interrupted iterations
+ramping_and_spike   [  59% ] 500/500 VUs  1m46.9s/3m00.0s
+
+running (1m47.9s), 500/500 VUs, 12053 complete and 0 interrupted iterations
+ramping_and_spike   [  60% ] 500/500 VUs  1m47.9s/3m00.0s
+
+running (1m48.9s), 500/500 VUs, 12392 complete and 0 interrupted iterations
+ramping_and_spike   [  61% ] 500/500 VUs  1m48.9s/3m00.0s
+
+running (1m49.9s), 500/500 VUs, 12581 complete and 0 interrupted iterations
+ramping_and_spike   [  61% ] 500/500 VUs  1m49.9s/3m00.0s
+
+running (1m50.9s), 500/500 VUs, 12782 complete and 0 interrupted iterations
+ramping_and_spike   [  62% ] 500/500 VUs  1m50.9s/3m00.0s
+
+running (1m51.9s), 500/500 VUs, 13081 complete and 0 interrupted iterations
+ramping_and_spike   [  62% ] 500/500 VUs  1m51.9s/3m00.0s
+
+running (1m52.9s), 500/500 VUs, 13320 complete and 0 interrupted iterations
+ramping_and_spike   [  63% ] 500/500 VUs  1m52.9s/3m00.0s
+
+running (1m53.9s), 500/500 VUs, 13583 complete and 0 interrupted iterations
+ramping_and_spike   [  63% ] 500/500 VUs  1m53.9s/3m00.0s
+
+running (1m54.9s), 500/500 VUs, 13865 complete and 0 interrupted iterations
+ramping_and_spike   [  64% ] 500/500 VUs  1m54.9s/3m00.0s
+
+running (1m55.9s), 500/500 VUs, 14087 complete and 0 interrupted iterations
+ramping_and_spike   [  64% ] 500/500 VUs  1m55.9s/3m00.0s
+
+running (1m56.9s), 500/500 VUs, 14370 complete and 0 interrupted iterations
+ramping_and_spike   [  65% ] 500/500 VUs  1m56.9s/3m00.0s
+
+running (1m57.9s), 500/500 VUs, 14523 complete and 0 interrupted iterations
+ramping_and_spike   [  66% ] 500/500 VUs  1m57.9s/3m00.0s
+
+running (1m58.9s), 500/500 VUs, 14885 complete and 0 interrupted iterations
+ramping_and_spike   [  66% ] 500/500 VUs  1m58.9s/3m00.0s
+
+running (1m59.9s), 500/500 VUs, 15067 complete and 0 interrupted iterations
+ramping_and_spike   [  67% ] 500/500 VUs  1m59.9s/3m00.0s
+
+running (2m00.9s), 500/500 VUs, 15407 complete and 0 interrupted iterations
+ramping_and_spike   [  67% ] 500/500 VUs  2m00.9s/3m00.0s
+
+running (2m01.9s), 500/500 VUs, 15593 complete and 0 interrupted iterations
+ramping_and_spike   [  68% ] 500/500 VUs  2m01.9s/3m00.0s
+
+running (2m02.9s), 500/500 VUs, 15807 complete and 0 interrupted iterations
+ramping_and_spike   [  68% ] 500/500 VUs  2m02.9s/3m00.0s
+
+running (2m03.9s), 500/500 VUs, 16093 complete and 0 interrupted iterations
+ramping_and_spike   [  69% ] 500/500 VUs  2m03.9s/3m00.0s
+
+running (2m04.9s), 500/500 VUs, 16378 complete and 0 interrupted iterations
+ramping_and_spike   [  69% ] 500/500 VUs  2m04.9s/3m00.0s
+
+running (2m05.9s), 500/500 VUs, 16594 complete and 0 interrupted iterations
+ramping_and_spike   [  70% ] 500/500 VUs  2m05.9s/3m00.0s
+
+running (2m06.9s), 500/500 VUs, 16893 complete and 0 interrupted iterations
+ramping_and_spike   [  71% ] 500/500 VUs  2m06.9s/3m00.0s
+
+running (2m07.9s), 500/500 VUs, 17106 complete and 0 interrupted iterations
+ramping_and_spike   [  71% ] 500/500 VUs  2m07.9s/3m00.0s
+
+running (2m08.9s), 500/500 VUs, 17360 complete and 0 interrupted iterations
+ramping_and_spike   [  72% ] 500/500 VUs  2m08.9s/3m00.0s
+
+running (2m09.9s), 500/500 VUs, 17643 complete and 0 interrupted iterations
+ramping_and_spike   [  72% ] 500/500 VUs  2m09.9s/3m00.0s
+
+running (2m10.9s), 498/500 VUs, 17888 complete and 0 interrupted iterations
+ramping_and_spike   [  73% ] 498/500 VUs  2m10.9s/3m00.0s
+
+running (2m11.9s), 483/500 VUs, 18184 complete and 0 interrupted iterations
+ramping_and_spike   [  73% ] 483/500 VUs  2m11.9s/3m00.0s
+
+running (2m12.9s), 460/500 VUs, 18477 complete and 0 interrupted iterations
+ramping_and_spike   [  74% ] 460/500 VUs  2m12.9s/3m00.0s
+
+running (2m13.9s), 445/500 VUs, 18676 complete and 0 interrupted iterations
+ramping_and_spike   [  74% ] 445/500 VUs  2m13.9s/3m00.0s
+
+running (2m14.9s), 428/500 VUs, 18827 complete and 0 interrupted iterations
+ramping_and_spike   [  75% ] 428/500 VUs  2m14.9s/3m00.0s
+
+running (2m15.9s), 398/500 VUs, 19087 complete and 0 interrupted iterations
+ramping_and_spike   [  76% ] 398/500 VUs  2m15.9s/3m00.0s
+
+running (2m16.9s), 382/500 VUs, 19275 complete and 0 interrupted iterations
+ramping_and_spike   [  76% ] 382/500 VUs  2m16.9s/3m00.0s
+
+running (2m17.9s), 358/500 VUs, 19528 complete and 0 interrupted iterations
+ramping_and_spike   [  77% ] 358/500 VUs  2m17.9s/3m00.0s
+
+running (2m18.9s), 339/500 VUs, 19739 complete and 0 interrupted iterations
+ramping_and_spike   [  77% ] 339/500 VUs  2m18.9s/3m00.0s
+
+running (2m19.9s), 319/500 VUs, 19966 complete and 0 interrupted iterations
+ramping_and_spike   [  78% ] 319/500 VUs  2m19.9s/3m00.0s
+
+running (2m20.9s), 297/500 VUs, 20189 complete and 0 interrupted iterations
+ramping_and_spike   [  78% ] 297/500 VUs  2m20.9s/3m00.0s
+
+running (2m21.9s), 280/500 VUs, 20320 complete and 0 interrupted iterations
+ramping_and_spike   [  79% ] 280/500 VUs  2m21.9s/3m00.0s
+
+running (2m22.9s), 257/500 VUs, 20538 complete and 0 interrupted iterations
+ramping_and_spike   [  79% ] 257/500 VUs  2m22.9s/3m00.0s
+
+running (2m23.9s), 236/500 VUs, 20692 complete and 0 interrupted iterations
+ramping_and_spike   [  80% ] 236/500 VUs  2m23.9s/3m00.0s
+
+running (2m24.9s), 220/500 VUs, 20843 complete and 0 interrupted iterations
+ramping_and_spike   [  81% ] 220/500 VUs  2m24.9s/3m00.0s
+
+running (2m25.9s), 200/500 VUs, 20968 complete and 0 interrupted iterations
+ramping_and_spike   [  81% ] 200/500 VUs  2m25.9s/3m00.0s
+
+running (2m26.9s), 183/500 VUs, 21082 complete and 0 interrupted iterations
+ramping_and_spike   [  82% ] 183/500 VUs  2m26.9s/3m00.0s
+
+running (2m27.9s), 156/500 VUs, 21205 complete and 0 interrupted iterations
+ramping_and_spike   [  82% ] 156/500 VUs  2m27.9s/3m00.0s
+
+running (2m28.9s), 140/500 VUs, 21296 complete and 0 interrupted iterations
+ramping_and_spike   [  83% ] 140/500 VUs  2m28.9s/3m00.0s
+
+running (2m29.9s), 116/500 VUs, 21397 complete and 0 interrupted iterations
+ramping_and_spike   [  83% ] 116/500 VUs  2m29.9s/3m00.0s
+
+running (2m30.9s), 103/500 VUs, 21466 complete and 0 interrupted iterations
+ramping_and_spike   [  84% ] 103/500 VUs  2m30.9s/3m00.0s
+
+running (2m31.9s), 094/500 VUs, 21528 complete and 0 interrupted iterations
+ramping_and_spike   [  84% ] 094/500 VUs  2m31.9s/3m00.0s
+
+running (2m32.9s), 086/500 VUs, 21596 complete and 0 interrupted iterations
+ramping_and_spike   [  85% ] 086/500 VUs  2m32.9s/3m00.0s
+
+running (2m33.9s), 081/500 VUs, 21647 complete and 0 interrupted iterations
+ramping_and_spike   [  86% ] 081/500 VUs  2m33.9s/3m00.0s
+
+running (2m34.9s), 076/500 VUs, 21698 complete and 0 interrupted iterations
+ramping_and_spike   [  86% ] 076/500 VUs  2m34.9s/3m00.0s
+
+running (2m35.9s), 070/500 VUs, 21741 complete and 0 interrupted iterations
+ramping_and_spike   [  87% ] 070/500 VUs  2m35.9s/3m00.0s
+
+running (2m36.9s), 063/500 VUs, 21787 complete and 0 interrupted iterations
+ramping_and_spike   [  87% ] 063/500 VUs  2m36.9s/3m00.0s
+
+running (2m37.9s), 058/500 VUs, 21836 complete and 0 interrupted iterations
+ramping_and_spike   [  88% ] 058/500 VUs  2m37.9s/3m00.0s
+
+running (2m38.9s), 054/500 VUs, 21855 complete and 0 interrupted iterations
+ramping_and_spike   [  88% ] 054/500 VUs  2m38.9s/3m00.0s
+
+running (2m39.9s), 044/500 VUs, 21899 complete and 0 interrupted iterations
+ramping_and_spike   [  89% ] 044/500 VUs  2m39.9s/3m00.0s
+
+running (2m40.9s), 039/500 VUs, 21921 complete and 0 interrupted iterations
+ramping_and_spike   [  89% ] 039/500 VUs  2m40.9s/3m00.0s
+
+running (2m41.9s), 036/500 VUs, 21943 complete and 0 interrupted iterations
+ramping_and_spike   [  90% ] 036/500 VUs  2m41.9s/3m00.0s
+
+running (2m42.9s), 027/500 VUs, 21974 complete and 0 interrupted iterations
+ramping_and_spike   [  91% ] 027/500 VUs  2m42.9s/3m00.0s
+
+running (2m43.9s), 022/500 VUs, 21984 complete and 0 interrupted iterations
+ramping_and_spike   [  91% ] 022/500 VUs  2m43.9s/3m00.0s
+
+running (2m44.9s), 014/500 VUs, 22004 complete and 0 interrupted iterations
+ramping_and_spike   [  92% ] 014/500 VUs  2m44.9s/3m00.0s
+
+running (2m45.9s), 011/500 VUs, 22011 complete and 0 interrupted iterations
+ramping_and_spike   [  92% ] 011/500 VUs  2m45.9s/3m00.0s
+
+running (2m46.9s), 009/500 VUs, 22018 complete and 0 interrupted iterations
+ramping_and_spike   [  93% ] 009/500 VUs  2m46.9s/3m00.0s
+
+running (2m47.9s), 009/500 VUs, 22027 complete and 0 interrupted iterations
+ramping_and_spike   [  93% ] 009/500 VUs  2m47.9s/3m00.0s
+
+running (2m48.9s), 009/500 VUs, 22027 complete and 0 interrupted iterations
+ramping_and_spike   [  94% ] 009/500 VUs  2m48.9s/3m00.0s
+
+running (2m49.9s), 008/500 VUs, 22036 complete and 0 interrupted iterations
+ramping_and_spike   [  94% ] 008/500 VUs  2m49.9s/3m00.0s
+
+running (2m50.9s), 007/500 VUs, 22044 complete and 0 interrupted iterations
+ramping_and_spike   [  95% ] 007/500 VUs  2m50.9s/3m00.0s
+
+running (2m51.9s), 007/500 VUs, 22044 complete and 0 interrupted iterations
+ramping_and_spike   [  96% ] 007/500 VUs  2m51.9s/3m00.0s
+
+running (2m52.9s), 005/500 VUs, 22051 complete and 0 interrupted iterations
+ramping_and_spike   [  96% ] 005/500 VUs  2m52.9s/3m00.0s
+
+running (2m53.9s), 005/500 VUs, 22053 complete and 0 interrupted iterations
+ramping_and_spike   [  97% ] 005/500 VUs  2m53.9s/3m00.0s
+
+running (2m54.9s), 005/500 VUs, 22056 complete and 0 interrupted iterations
+ramping_and_spike   [  97% ] 005/500 VUs  2m54.9s/3m00.0s
+
+running (2m55.9s), 003/500 VUs, 22061 complete and 0 interrupted iterations
+ramping_and_spike   [  98% ] 003/500 VUs  2m55.9s/3m00.0s
+
+running (2m56.9s), 003/500 VUs, 22061 complete and 0 interrupted iterations
+ramping_and_spike   [  98% ] 003/500 VUs  2m56.9s/3m00.0s
+
+running (2m57.9s), 002/500 VUs, 22064 complete and 0 interrupted iterations
+ramping_and_spike   [  99% ] 002/500 VUs  2m57.9s/3m00.0s
+
+running (2m58.9s), 002/500 VUs, 22065 complete and 0 interrupted iterations
+ramping_and_spike   [  99% ] 002/500 VUs  2m58.9s/3m00.0s
+
+running (2m59.9s), 001/500 VUs, 22066 complete and 0 interrupted iterations
+ramping_and_spike   [ 100% ] 001/500 VUs  2m59.9s/3m00.0s
+
+  ✓ Performance test completed
+  ✓ Total requests: 67202
+  ✓ Failed requests: 0
+  ✓ p95 latency: 711.53ms
+
+
+running (3m00.4s), 000/500 VUs, 22067 complete and 0 interrupted iterations
+ramping_and_spike ✓ [ 100% ] 000/500 VUs  3m0s
+time="2026-12-06T21:53:07+07:00" level=error msg="thresholds on metrics 'http_req_duration' have been crossed"
+[14:53:07] ✅ Performance tests completed
+[14:53:07] 🏃 Running Lighthouse CI...
+✅  .lighthouseci/ directory writable
+✅  Configuration file found
+✅  Chrome installation found
+Healthcheck passed!
+
+Running Lighthouse 2 time(s) on http://localhost:3000/login
+Run #1...done.
+Run #2...done.
+Running Lighthouse 2 time(s) on http://localhost:3000/register
+Run #1...done.
+Run #2...done.
+Running Lighthouse 2 time(s) on http://localhost:3000/posts
+Run #1...done.
+Run #2...done.
+Done running Lighthouse!
+
+Checking assertions against 3 URL(s), 6 total run(s)
+
+1 result(s) for [1mhttp://localhost:3000/posts[0m :
+
+  ⚠️  [1mcumulative-layout-shift[0m warning for [1mmaxNumericValue[0m assertion
+       Cumulative Layout Shift
+       https://web.dev/articles/cls
+
+        expected: <=[32m0.1[0m
+           found: [31m0.1012802157210402[0m
+      [2mall values: 0.1012802157210402, 0.1012802157210402[0m
+
+All results processed!
+
+Dumping 6 reports to disk at /Users/hasansuryaman/garuda-cyber-test/test-results/lighthouse...
+Done writing reports to disk.
+
+Done running autorun.
+[14:54:34] ✅ Lighthouse CI completed
+[14:54:34] 🔒 Running Security Headers Audit...
+🔍 Starting Security Headers Audit...
+Backend: http://localhost:8000
+Frontend: http://localhost:3000
+Report: /Users/hasansuryaman/garuda-cyber-test/report/testing/04-speed-and-headers-report.md
+✅ Security Headers Audit complete! Report saved to: /Users/hasansuryaman/garuda-cyber-test/report/testing/04-speed-and-headers-report.md
+[14:54:36] ✅ Security headers audit completed
+[14:54:36] 🕵️ Running Security Scan (SCA/SAST/Secrets/DAST)...
+🔒 Starting Comprehensive Security Scan...
+Project: /Users/hasansuryaman/garuda-cyber-test
+Report: /Users/hasansuryaman/garuda-cyber-test/report/testing/05-cve-and-security-scan-report.md
+📦 Running composer audit...
+📦 Running npm audit...
+📦 Running Trivy filesystem scan...
+🔍 Running Semgrep...
+🔐 Running Gitleaks...
+🕷️ Running OWASP ZAP Baseline Scan (Backend + Frontend)...
+✅ Security Scan Complete! Report saved to: /Users/hasansuryaman/garuda-cyber-test/report/testing/05-cve-and-security-scan-report.md
+[14:56:51] ✅ Security scan completed
+[14:56:51] =========================================
+[14:56:51] ✅ All Test Suites Completed
+[14:56:51] =========================================
+[14:56:51] Reports available in: /Users/hasansuryaman/garuda-cyber-test/report/testing
+[14:56:51]   -rw-r--r--@ 1 hasansuryaman  staff  2132 Dec  6 21:53 /Users/hasansuryaman/garuda-cyber-test/report/testing/03-performance-load-report.md
+[14:56:51]   -rw-r--r--@ 1 hasansuryaman  staff  5718 Dec  6 21:54 /Users/hasansuryaman/garuda-cyber-test/report/testing/04-speed-and-headers-report.md
+[14:56:51]   -rw-r--r--@ 1 hasansuryaman  staff  3154 Dec  6 21:56 /Users/hasansuryaman/garuda-cyber-test/report/testing/05-cve-and-security-scan-report.md
+[14:56:52] Generating final consolidated reports...
+📊 Generating consolidated reports...
+  ✅ backend: /Users/hasansuryaman/garuda-cyber-test/report/testing/01-backend-api-report.md
+  ✅ frontend: /Users/hasansuryaman/garuda-cyber-test/report/testing/02-frontend-e2e-report.md
+  ✅ performance: /Users/hasansuryaman/garuda-cyber-test/report/testing/03-performance-load-report.md
+  ✅ headers: /Users/hasansuryaman/garuda-cyber-test/report/testing/04-speed-and-headers-report.md
+  ✅ security: /Users/hasansuryaman/garuda-cyber-test/report/testing/05-cve-and-security-scan-report.md
+  ✅ Summary: /Users/hasansuryaman/garuda-cyber-test/report/testing/SUMMARY-REPORT.md
+
+📋 All reports generated in: /Users/hasansuryaman/garuda-cyber-test/report/testing
+  - 01-backend-api-report.md
+  - 02-frontend-e2e-report.md
+  - 03-performance-load-report-2026-12-06T14-53-07-511Z.json
+  - 03-performance-load-report.md
+  - 04-speed-and-headers-report.md
+  - 05-cve-and-security-scan-report.md
+  - SUMMARY-REPORT.md
+  - test-run-2026-12-06T14-49-05Z.log
+  - zap

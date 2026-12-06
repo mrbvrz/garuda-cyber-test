@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "daisyui": {
+      "commit": "42c76795161d81b723988e5b7848c07697abbce0",
+      "computedHash": "1585d0a690f9507ed11b0e744b56b6fdbccd8e11ae192e0b1f71814cc312c687",
+      "skillPath": "skills/daisyui/SKILL.md",
+      "source": "saadeghi/daisyui",
+      "sourceType": "github"
+    },
+    "hugeicons": {
+      "commit": "d6da3bbb86dab22c2a6659430cce2782f699a115",
+      "computedHash": "b029d0440180f3435eeb161ca82ac1100e42ea1ec1e4515bb7837d9207618f1a",
+      "skillPath": "skills/hugeicons/SKILL.md",
+      "source": "hugeicons/hugeicons",
+      "sourceType": "github"
+    },
+    "hugeicons-migrate": {
+      "commit": "d6da3bbb86dab22c2a6659430cce2782f699a115",
+      "computedHash": "8676f0821615a492d2778b057bf2b61b9d86b4d282cff9e3cbbe588088471550",
+      "skillPath": "skills/hugeicons-migrate/SKILL.md",
+      "source": "hugeicons/hugeicons",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,15 @@
+title = "Gitleaks Configuration for Garuda Cyber Test"
+
+[allowlist]
+  description = "Exclude vendor dependencies, build artifacts, reports, and test fixture strings"
+  paths = [
+    '''laravel/vendor/''',
+    '''nextjs/node_modules/''',
+    '''nextjs/\.next/''',
+    '''tests/E2E/node_modules/''',
+    '''test-results/''',
+    '''report/''',
+  ]
+  regexes = [
+    '''wrong-pass-123''',
+  ]
