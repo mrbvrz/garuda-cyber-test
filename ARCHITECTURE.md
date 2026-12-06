@@ -11,48 +11,25 @@ The application uses a *decoupled client-server* architecture inside a single mo
 - **Laravel (Sanctum REST API + FrankenPHP)** runs on port `8000` and handles token authentication, payload validation, ownership authorization (`PostPolicy`), and database queries with server-side pagination.
 - **Database (PostgreSQL 16)** stores application tables (`users`, `personal_access_tokens`, `posts`, `post_daily_views`, `activity_logs`).
 
-```mermaid
-flowchart LR
-    Browser["Browser (User)"] --> NextJS["Next.js App Router + Caddy 2 (:3000)"]
-    NextJS -- "HTTP JSON + Bearer Token" --> Laravel["Laravel REST API + FrankenPHP (:8000)"]
-    Laravel -- "Eloquent ORM & Migrations" --> DB["PostgreSQL 16 (:5432)"]
-```
+![High-level architecture: Browser → Next.js (Caddy 2, :3000) → Laravel REST API (FrankenPHP, :8000) → PostgreSQL 16](./report/diagrams/system-architecture.svg)
+
+*Editable source: [system-architecture.html](./report/diagrams/system-architecture.html).*
 
 ---
 
 ## 2. Authentication & Post Authorization Flow
 
-```mermaid
-sequenceDiagram
-    actor User
-    participant UI as Next.js UI
-    participant API as Laravel API
-    participant DB as Database
+### 2.1 Login (Sanctum personal access token)
 
-    User->>UI: Submit Login (email, password)
-    UI->>API: POST /api/login
-    API->>DB: Verify user & password hash
-    alt Invalid Credentials
-        API-->>UI: 401 Unauthorized
-        UI-->>User: Display error notification
-    else Valid Credentials
-        API->>DB: Create Sanctum personal_access_token
-        API-->>UI: 200 OK { user, token }
-        UI-->>User: Save token & redirect to /dashboard
-    end
+![Login sequence: credentials verified against PostgreSQL, 401 on invalid credentials, Sanctum token issued and dashboard redirect on success](./report/diagrams/login-sequence.svg)
 
-    User->>UI: Request Edit/Delete Post {key}
-    UI->>API: PUT/DELETE /api/posts/{key} (Bearer token)
-    API->>DB: Authenticate token & find Post {key}
-    alt Post Not Found
-        API-->>UI: 404 Not Found
-    else Not Owner (post.user_id != user.id)
-        API-->>UI: 403 Forbidden
-    else Is Owner
-        API->>DB: Update/Delete Post
-        API-->>UI: 200 OK
-    end
-```
+*Editable source: [login-sequence.html](./report/diagrams/login-sequence.html).*
+
+### 2.2 Post authorization (owner only)
+
+![Post authorization flowchart: 404 when the post is missing, 403 when the caller is not the owner, 200 OK only for the owner](./report/diagrams/post-authorization.svg)
+
+*Editable source: [post-authorization.html](./report/diagrams/post-authorization.html).*
 
 ---
 

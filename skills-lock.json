@@ -7,6 +7,13 @@
       "source": "saadeghi/daisyui",
       "sourceType": "github"
     },
+    "diagram-design": {
+      "commit": "bba73a8115d619bf7b48256b1bf81d5351f26463",
+      "computedHash": "4dc966c13ec0e84cbfc4b931d9f110d1230a26aadb53e7448710e9f1fc670b0c",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "source": "cathrynlavery/diagram-design",
+      "sourceType": "github"
+    },
     "hugeicons": {
       "commit": "d6da3bbb86dab22c2a6659430cce2782f699a115",
       "computedHash": "b029d0440180f3435eeb161ca82ac1100e42ea1ec1e4515bb7837d9207618f1a",

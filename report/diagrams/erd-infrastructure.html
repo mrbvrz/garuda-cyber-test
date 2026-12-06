@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infrastructure tables: cache, queue &amp; migrations · Diagram Design</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #161413;
+      --color-ink:     #e0d8d0;
+      --color-muted:   #b8ada2;
+      --color-accent:  #e87d4b;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1360px; width: 100%; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 1200px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ERD · Diagram Design</p>
+    <h1>Infrastructure tables: cache, queue &amp; migrations</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1200 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="erd-infrastructure-title erd-infrastructure-desc">
+        <title id="erd-infrastructure-title">Infrastructure tables: cache, queue &amp; migrations</title>
+        <desc id="erd-infrastructure-desc">Physical inventory of the six Laravel infrastructure tables, grouped into cache, queue, and migration ledger. The tables share no foreign keys.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b8ada2"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e87d4b"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1e7e80"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#161413"/>
+
+        <!-- Schema groups (drawn first) -->
+        <rect x="50" y="110" width="550" height="210" rx="8" fill="rgba(224,216,208,0.03)" stroke="rgba(224,216,208,0.22)" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="66" y="136" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">CACHE</text>
+        <text x="584" y="136" fill="#a3978b" font-size="8" font-family="'Geist', sans-serif" text-anchor="end">Laravel cache backend · database fallback</text>
+        <rect x="650" y="110" width="500" height="210" rx="8" fill="rgba(224,216,208,0.03)" stroke="rgba(224,216,208,0.22)" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="666" y="136" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">MIGRATIONS</text>
+        <text x="1134" y="136" fill="#a3978b" font-size="8" font-family="'Geist', sans-serif" text-anchor="end">schema ledger</text>
+        <rect x="50" y="380" width="1100" height="240" rx="8" fill="rgba(224,216,208,0.03)" stroke="rgba(224,216,208,0.22)" stroke-width="1" stroke-dasharray="4,4"/>
+        <text x="66" y="406" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">QUEUE</text>
+        <text x="1134" y="406" fill="#a3978b" font-size="8" font-family="'Geist', sans-serif" text-anchor="end">background jobs, batches &amp; dead letters</text>
+
+        <!-- Tables -->
+<!-- Entity: cache -->
+<rect x="74" y="160" width="210" height="124" rx="6" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+<rect x="74" y="160" width="210" height="44" rx="6" fill="rgba(224,216,208,0.05)" stroke="none"/>
+<rect x="74" y="196" width="210" height="8" fill="rgba(224,216,208,0.05)"/>
+<line x1="74" y1="204" x2="284" y2="204" stroke="rgba(224,216,208,0.24)" stroke-width="1"/>
+<text x="90" y="176" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">TABLE</text>
+<text x="90" y="195" fill="#e0d8d0" font-size="13.5" font-weight="600" font-family="'Geist', sans-serif">cache</text>
+<text x="90" y="224" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace"># key</text>
+<text x="268" y="224" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar</text>
+<rect x="75" y="232" width="208" height="22" fill="rgba(224,216,208,0.03)"/>
+<text x="90" y="246" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">value</text>
+<text x="268" y="246" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+<text x="90" y="268" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">expiration</text>
+<text x="268" y="268" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">bigint</text>
+<!-- Entity: cache_locks -->
+<rect x="356" y="160" width="210" height="124" rx="6" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+<rect x="356" y="160" width="210" height="44" rx="6" fill="rgba(224,216,208,0.05)" stroke="none"/>
+<rect x="356" y="196" width="210" height="8" fill="rgba(224,216,208,0.05)"/>
+<line x1="356" y1="204" x2="566" y2="204" stroke="rgba(224,216,208,0.24)" stroke-width="1"/>
+<text x="372" y="176" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">TABLE</text>
+<text x="372" y="195" fill="#e0d8d0" font-size="13.5" font-weight="600" font-family="'Geist', sans-serif">cache_locks</text>
+<text x="372" y="224" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace"># key</text>
+<text x="550" y="224" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar</text>
+<rect x="357" y="232" width="208" height="22" fill="rgba(224,216,208,0.03)"/>
+<text x="372" y="246" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">owner</text>
+<text x="550" y="246" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar</text>
+<text x="372" y="268" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">expiration</text>
+<text x="550" y="268" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">bigint</text>
+<!-- Entity: migrations -->
+<rect x="674" y="160" width="230" height="124" rx="6" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+<rect x="674" y="160" width="230" height="44" rx="6" fill="rgba(224,216,208,0.05)" stroke="none"/>
+<rect x="674" y="196" width="230" height="8" fill="rgba(224,216,208,0.05)"/>
+<line x1="674" y1="204" x2="904" y2="204" stroke="rgba(224,216,208,0.24)" stroke-width="1"/>
+<text x="690" y="176" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">TABLE</text>
+<text x="690" y="195" fill="#e0d8d0" font-size="13.5" font-weight="600" font-family="'Geist', sans-serif">migrations</text>
+<text x="690" y="224" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+<text x="888" y="224" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<rect x="675" y="232" width="228" height="22" fill="rgba(224,216,208,0.03)"/>
+<text x="690" y="246" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">migration</text>
+<text x="888" y="246" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar</text>
+<text x="690" y="268" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">batch</text>
+<text x="888" y="268" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<!-- Entity: jobs -->
+<rect x="74" y="430" width="320" height="168" rx="6" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+<rect x="74" y="430" width="320" height="44" rx="6" fill="rgba(224,216,208,0.05)" stroke="none"/>
+<rect x="74" y="466" width="320" height="8" fill="rgba(224,216,208,0.05)"/>
+<line x1="74" y1="474" x2="394" y2="474" stroke="rgba(224,216,208,0.24)" stroke-width="1"/>
+<text x="90" y="446" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">TABLE</text>
+<text x="90" y="465" fill="#e0d8d0" font-size="13.5" font-weight="600" font-family="'Geist', sans-serif">jobs</text>
+<text x="90" y="494" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+<text x="378" y="494" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">bigint</text>
+<rect x="75" y="502" width="318" height="22" fill="rgba(224,216,208,0.03)"/>
+<text x="90" y="516" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">queue</text>
+<text x="378" y="516" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar</text>
+<text x="90" y="538" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">payload</text>
+<text x="378" y="538" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">text</text>
+<rect x="75" y="546" width="318" height="22" fill="rgba(224,216,208,0.03)"/>
+<text x="90" y="560" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">attempts</text>
+<text x="378" y="560" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">smallint</text>
+<text x="90" y="582" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">available_at</text>
+<text x="378" y="582" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<!-- Entity: job_batches -->
+<rect x="436" y="430" width="320" height="168" rx="6" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+<rect x="436" y="430" width="320" height="44" rx="6" fill="rgba(224,216,208,0.05)" stroke="none"/>
+<rect x="436" y="466" width="320" height="8" fill="rgba(224,216,208,0.05)"/>
+<line x1="436" y1="474" x2="756" y2="474" stroke="rgba(224,216,208,0.24)" stroke-width="1"/>
+<text x="452" y="446" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">TABLE</text>
+<text x="452" y="465" fill="#e0d8d0" font-size="13.5" font-weight="600" font-family="'Geist', sans-serif">job_batches</text>
+<text x="452" y="494" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+<text x="740" y="494" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar</text>
+<rect x="437" y="502" width="318" height="22" fill="rgba(224,216,208,0.03)"/>
+<text x="452" y="516" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">name</text>
+<text x="740" y="516" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar</text>
+<text x="452" y="538" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">total_jobs</text>
+<text x="740" y="538" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<rect x="437" y="546" width="318" height="22" fill="rgba(224,216,208,0.03)"/>
+<text x="452" y="560" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">pending_jobs</text>
+<text x="740" y="560" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<text x="452" y="582" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">finished_at</text>
+<text x="740" y="582" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">integer</text>
+<!-- Entity: failed_jobs -->
+<rect x="798" y="430" width="320" height="146" rx="6" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+<rect x="798" y="430" width="320" height="44" rx="6" fill="rgba(224,216,208,0.05)" stroke="none"/>
+<rect x="798" y="466" width="320" height="8" fill="rgba(224,216,208,0.05)"/>
+<line x1="798" y1="474" x2="1118" y2="474" stroke="rgba(224,216,208,0.24)" stroke-width="1"/>
+<text x="814" y="446" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">TABLE</text>
+<text x="814" y="465" fill="#e0d8d0" font-size="13.5" font-weight="600" font-family="'Geist', sans-serif">failed_jobs</text>
+<text x="814" y="494" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace"># id</text>
+<text x="1102" y="494" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">bigint</text>
+<rect x="799" y="502" width="318" height="22" fill="rgba(224,216,208,0.03)"/>
+<text x="814" y="516" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">uuid</text>
+<text x="1102" y="516" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar · unique</text>
+<text x="814" y="538" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">connection</text>
+<text x="1102" y="538" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">varchar</text>
+<rect x="799" y="546" width="318" height="22" fill="rgba(224,216,208,0.03)"/>
+<text x="814" y="560" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace">failed_at</text>
+<text x="1102" y="560" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">timestamp</text>
+
+        <!-- Legend strip -->
+        <line x1="50" y1="664" x2="1150" y2="664" stroke="rgba(224,216,208,0.12)" stroke-width="0.8"/>
+        <text x="50" y="684" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="50" y="698" width="14" height="10" rx="2" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+<text x="72" y="707" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Table</text>
+<rect x="130.5" y="698" width="16" height="10" rx="2" fill="rgba(224,216,208,0.03)" stroke="rgba(224,216,208,0.45)" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="154.5" y="707" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Schema group</text>
+<text x="247.3" y="707" fill="#e0d8d0" font-size="10" font-family="'Geist Mono', monospace" font-weight="600">#</text>
+<text x="263.3" y="707" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Primary key</text>
+        <text x="50" y="726" fill="#a3978b" font-size="8.5" font-family="'Geist', sans-serif">No foreign keys between these tables — Laravel resolves them independently at runtime.</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

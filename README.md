@@ -42,7 +42,7 @@ garuda-cyber-test/
 │       ├── fonts/                   # Local display & UI font assets
 │       └── lib/                     # `api.ts`, `auth.ts`, `swr.ts`, `validations.ts`, `types.ts`
 ├── report/                          # Technical documentation, SVG ERDs, UI gallery & QA reports
-│   ├── diagrams/                    # Rendered ERD SVGs (`erd-core-domain.svg`, `erd-infrastructure.svg`)
+│   ├── diagrams/                    # Rendered SVG diagrams + editable HTML sources (`system-architecture`, `login-sequence`, `post-authorization`, `erd-*`)
 │   ├── screenshots/                 # Captured UI & email screens (`01-home.png` .. `17-email-password-reset.png`)
 │   ├── testing/                     # Generated test, load, Lighthouse & ZAP security reports
 │   │   └── zap/                     # OWASP ZAP JSON/HTML/log baseline scan artifacts

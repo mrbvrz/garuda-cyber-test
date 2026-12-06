@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1120 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="system-architecture-title system-architecture-desc" id="system-architecture-root">
+        <title id="system-architecture-title">High-level architecture</title>
+        <desc id="system-architecture-desc">Browser calls Next.js on port 3000, Next.js calls the Laravel REST API on port 8000 over HTTP JSON with a bearer token, and Laravel reads and writes PostgreSQL 16.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #system-architecture-root { --color-paper:   #161413;
+      --color-paper-2: #1e1b19;
+      --color-ink:     #e0d8d0;
+      --color-muted:   #b8ada2;
+      --color-soft:    #a3978b;
+      --color-accent:  #e87d4b;
+      --color-link:    #5e9ea0;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #system-architecture-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #system-architecture-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#system-architecture-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="system-architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b8ada2"/></marker>
+          <marker id="system-architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e87d4b"/></marker>
+          <marker id="system-architecture-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5e9ea0"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#161413"/>
+
+        <!-- Arrows first (behind boxes) -->
+        <line x1="268" y1="80" x2="356" y2="80" stroke="#5e9ea0" stroke-width="1.2" marker-end="url(#system-architecture-arrow-link)"/>
+        <line x1="516" y1="80" x2="604" y2="80" stroke="#5e9ea0" stroke-width="1.2" marker-end="url(#system-architecture-arrow-link)"/>
+        <line x1="764" y1="80" x2="852" y2="80" stroke="#b8ada2" stroke-width="1.2" marker-end="url(#system-architecture-arrow)"/>
+
+        <!-- Arrow labels: masks sit 8px clear of the stroke -->
+        <rect x="296" y="60" width="32" height="12" rx="2" fill="#161413"/>
+        <text x="312" y="69" fill="#5e9ea0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HTTP</text>
+
+        <rect x="532" y="60" width="56" height="12" rx="2" fill="#161413"/>
+        <text x="560" y="69" fill="#5e9ea0" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HTTP JSON</text>
+
+        <rect x="794" y="60" width="28" height="12" rx="2" fill="#161413"/>
+        <text x="808" y="69" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SQL</text>
+
+        <!-- Node: Browser -->
+        <rect x="108" y="40" width="160" height="80" rx="6" fill="#161413"/>
+        <rect x="108" y="40" width="160" height="80" rx="6" fill="#b8ada2" stroke="#a3978b" stroke-width="1" fill-opacity="0.12"/>
+        <rect x="116" y="46" width="40" height="12" rx="2" fill="none" stroke="#a3978b" stroke-width="0.8" stroke-opacity="0.46"/>
+        <text x="136" y="55" fill="#a3978b" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">CLIENT</text>
+        <text x="188" y="80" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Browser</text>
+        <text x="188" y="96" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">user agent</text>
+
+        <!-- Node: Next.js -->
+        <rect x="356" y="40" width="160" height="80" rx="6" fill="#161413"/>
+        <rect x="356" y="40" width="160" height="80" rx="6" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+        <rect x="364" y="46" width="28" height="12" rx="2" fill="none" stroke="#e0d8d0" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="378" y="55" fill="#e0d8d0" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">WEB</text>
+        <text x="436" y="80" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Next.js App</text>
+        <text x="436" y="96" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Caddy 2 · :3000</text>
+
+        <!-- Node: Laravel (focal) -->
+        <rect x="604" y="40" width="160" height="80" rx="6" fill="#161413"/>
+        <rect x="604" y="40" width="160" height="80" rx="6" fill="#e87d4b" stroke="#e87d4b" stroke-width="1" fill-opacity="0.12"/>
+        <rect x="612" y="46" width="28" height="12" rx="2" fill="none" stroke="#e87d4b" stroke-width="0.8" stroke-opacity="0.75"/>
+        <text x="626" y="55" fill="#e87d4b" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+        <text x="684" y="80" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Laravel API</text>
+        <text x="684" y="96" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">FrankenPHP · :8000</text>
+
+        <!-- Node: PostgreSQL -->
+        <rect x="852" y="40" width="160" height="80" rx="6" fill="#161413"/>
+        <rect x="852" y="40" width="160" height="80" rx="6" fill="#e0d8d0" stroke="#b8ada2" stroke-width="1" fill-opacity="0.06"/>
+        <rect x="860" y="46" width="32" height="12" rx="2" fill="none" stroke="#b8ada2" stroke-width="0.8" stroke-opacity="0.6"/>
+        <text x="876" y="55" fill="#b8ada2" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+        <text x="932" y="80" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">PostgreSQL 16</text>
+        <text x="932" y="96" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">:5432 · hsr_blog</text>
+
+        <!-- Legend strip -->
+        <line x1="108" y1="176" x2="1012" y2="176" stroke="#e0d8d0" stroke-width="0.8" stroke-opacity="0.12"/>
+        <text x="108" y="194" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+        <rect x="108" y="212" width="14" height="10" rx="2" fill="#e87d4b" stroke="#e87d4b" stroke-width="1" fill-opacity="0.12"/>
+        <text x="128" y="220" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Focal / API</text>
+
+        <rect x="248" y="212" width="14" height="10" rx="2" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+        <text x="268" y="220" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Backend</text>
+
+        <rect x="368" y="212" width="14" height="10" rx="2" fill="#e0d8d0" stroke="#b8ada2" stroke-width="1" fill-opacity="0.06"/>
+        <text x="388" y="220" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Store</text>
+
+        <rect x="478" y="212" width="14" height="10" rx="2" fill="#b8ada2" stroke="#a3978b" stroke-width="1" fill-opacity="0.12"/>
+        <text x="498" y="220" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Client</text>
+
+        <line x1="593" y1="217" x2="621" y2="217" stroke="#5e9ea0" stroke-width="1.2" marker-end="url(#system-architecture-arrow-link)"/>
+        <text x="629" y="220" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">HTTP call</text>
+
+        <line x1="739" y1="217" x2="759" y2="217" stroke="#b8ada2" stroke-width="1.2" marker-end="url(#system-architecture-arrow)"/>
+        <text x="767" y="220" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">SQL</text>
+      </svg>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1000 648" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="post-authorization-title post-authorization-desc" id="post-authorization-root">
+        <title id="post-authorization-title">Post authorization flow</title>
+        <desc id="post-authorization-desc">Flowchart of a PUT or DELETE request on a post: a missing post returns 404, a different owner returns 403, and only the post owner reaches 200 OK.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #post-authorization-root { --color-paper:   #161413;
+      --color-ink:     #e0d8d0;
+      --color-muted:   #b8ada2;
+      --color-accent:  #e87d4b;
+      --color-link:    #5e9ea0;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #post-authorization-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #post-authorization-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#post-authorization-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="post-authorization-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#b8ada2"/></marker>
+          <marker id="post-authorization-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e87d4b"/></marker>
+          <marker id="post-authorization-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5e9ea0"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#161413"/>
+
+        <!-- Arrows first (behind nodes) -->
+        <line x1="500" y1="88" x2="500" y2="136" stroke="#b8ada2" stroke-width="1.2" marker-end="url(#post-authorization-arrow)"/>
+        <line x1="600" y1="184" x2="720" y2="184" stroke="#b8ada2" stroke-width="1.2" marker-end="url(#post-authorization-arrow)"/>
+        <line x1="500" y1="232" x2="500" y2="272" stroke="#b8ada2" stroke-width="1.2" marker-end="url(#post-authorization-arrow)"/>
+        <line x1="600" y1="320" x2="720" y2="320" stroke="#b8ada2" stroke-width="1.2" marker-end="url(#post-authorization-arrow)"/>
+        <line x1="500" y1="368" x2="500" y2="408" stroke="#e87d4b" stroke-width="1.4" marker-end="url(#post-authorization-arrow-accent)"/>
+        <line x1="500" y1="456" x2="500" y2="496" stroke="#b8ada2" stroke-width="1.2" marker-end="url(#post-authorization-arrow)"/>
+
+        <!-- Arrow labels -->
+        <rect x="644" y="164" width="24" height="12" rx="2" fill="#161413"/>
+        <text x="656" y="173" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+
+        <rect x="508" y="242" width="32" height="12" rx="2" fill="#161413"/>
+        <text x="524" y="251" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+
+        <rect x="644" y="300" width="24" height="12" rx="2" fill="#161413"/>
+        <text x="656" y="309" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO</text>
+
+        <rect x="508" y="378" width="32" height="12" rx="2" fill="#161413"/>
+        <text x="524" y="387" fill="#e87d4b" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">YES</text>
+
+        <!-- Start: the request -->
+        <rect x="420" y="40" width="160" height="48" rx="20" fill="#e0d8d0" stroke="#e0d8d0" stroke-width="1" fill-opacity="0.04" stroke-opacity="0.38"/>
+        <text x="500" y="62" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">PUT / DELETE</text>
+        <text x="500" y="78" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">{key} · bearer</text>
+
+        <!-- Decision 1: post exists? -->
+        <polygon points="500,136 600,184 500,232 400,184" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+        <text x="500" y="188" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Post found?</text>
+
+        <!-- End: 404 -->
+        <rect x="720" y="160" width="160" height="48" rx="20" fill="#e0d8d0" stroke="#e0d8d0" stroke-width="1" fill-opacity="0.04" stroke-opacity="0.38"/>
+        <text x="800" y="182" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">404 Not Found</text>
+        <text x="800" y="198" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">missing post</text>
+
+        <!-- Decision 2: owner? -->
+        <polygon points="500,272 600,320 500,368 400,320" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+        <text x="500" y="324" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Owner?</text>
+
+        <!-- End: 403 -->
+        <rect x="720" y="296" width="160" height="48" rx="20" fill="#e0d8d0" stroke="#e0d8d0" stroke-width="1" fill-opacity="0.04" stroke-opacity="0.38"/>
+        <text x="800" y="318" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">403 Forbidden</text>
+        <text x="800" y="334" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">not the owner</text>
+
+        <!-- Step: write -->
+        <rect x="420" y="408" width="160" height="48" rx="6" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+        <text x="500" y="430" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Update / delete</text>
+        <text x="500" y="446" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">PostPolicy</text>
+
+        <!-- End: 200 (focal) -->
+        <rect x="420" y="496" width="160" height="48" rx="20" fill="#e87d4b" stroke="#e87d4b" stroke-width="1" fill-opacity="0.12"/>
+        <text x="500" y="518" fill="#e0d8d0" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">200 OK</text>
+        <text x="500" y="534" fill="#b8ada2" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">post updated</text>
+
+        <!-- Legend strip -->
+        <line x1="40" y1="580" x2="960" y2="580" stroke="#e0d8d0" stroke-width="0.8" stroke-opacity="0.12"/>
+        <text x="40" y="596" fill="#b8ada2" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND · SHAPE CARRIES TYPE</text>
+
+        <rect x="40" y="612" width="24" height="12" rx="6" fill="#e0d8d0" stroke="#e0d8d0" stroke-width="1" fill-opacity="0.04" stroke-opacity="0.38"/>
+        <text x="72" y="622" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Start / end (oval)</text>
+
+        <rect x="220" y="612" width="24" height="12" rx="2" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+        <text x="252" y="622" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Step (rectangle)</text>
+
+        <polygon points="412,618 424,612 436,618 424,624" fill="#1e1b19" stroke="#e0d8d0" stroke-width="1"/>
+        <text x="448" y="622" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Decision (diamond)</text>
+
+        <line x1="604" y1="620" x2="632" y2="620" stroke="#e87d4b" stroke-width="1.4" marker-end="url(#post-authorization-arrow-accent)"/>
+        <text x="640" y="622" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Happy path</text>
+
+        <line x1="768" y1="620" x2="796" y2="620" stroke="#b8ada2" stroke-width="1.2" marker-end="url(#post-authorization-arrow)"/>
+        <text x="804" y="622" fill="#b8ada2" font-size="8.5" font-family="'Geist', sans-serif">Branch</text>
+      </svg>
