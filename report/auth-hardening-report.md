@@ -1,195 +1,159 @@
 # Authentication Hardening Report
 
 **Project:** HSR Blog (Garuda Cyber Technical Test)
-**Date:** December 5, 2026
-**Scope:** Next.js App Router (frontend) and Laravel REST API (backend)
-**Status:** Completed and verified
+**Scope:** Next.js App Router `(auth)` Architecture & Laravel 13 Sanctum API Hardening
 
 ---
 
-## 1. Summary
+## 1. Overview
 
-This work covered two main deliverables:
+HSR Blog implements a decoupled token-based authentication flow between the **Next.js 16 App Router** frontend and the **Laravel 13 + Sanctum** REST API:
 
-1. **Auth route restructuring** into the `(auth)` route group with a single reusable shared layout, eliminating duplication of the left panel, brand logo, theme switcher, and animations across five authentication pages.
-2. **Multi-key rate limiting** on `login`, `register`, and `forgot-password` endpoints using a strict identity bucket, a moderate source+identity bucket, and a looser source/IP bucket.
-
-No new dependencies were introduced. The implementation uses Laravel's built-in `Illuminate\Support\Facades\RateLimiter` and existing frontend components.
-
-Verification highlights at time of implementation:
-
-- `php artisan test`: **45 tests passed, 1,512 assertions** (4 new rate-limit tests, 31 assertions).
-- `npx tsc --noEmit`, `npx eslint src`, `npx prettier --check`, and `npm run build`: passed cleanly.
-- Manual `curl` checks: login throttled on the 6th failed attempt; forgot-password throttled on the 4th request.
-- Playwright verification: all five auth routes rendered cleanly with the shared layout and zero horizontal overflow at 390 px width.
+1. **Shared `(auth)` UI Shell:** Five public authentication routes (`/login`, `/register`, `/forget-password`, `/reset-password`, `/activate-account`) share a single route-group layout with a theme-aware architectural backdrop, a 5-slide editorial showcase carousel, accessible motion preferences (`MotionConfig reducedMotion="user"`), and client-side Zod form validation.
+2. **Multi-Key Rate Limiting:** Unauthenticated auth endpoints (`login`, `register`, `forgot-password`) are protected by `App\Support\AuthRateLimiter` using identity, source+identity/device, and source/IP buckets backed by Laravel's `RateLimiter`.
+3. **Account Lifecycle & Token Hygiene:** Self-registrations start in `pending_approval` status, login enforces strict account-status guards (`403`), password resets revoke all active Sanctum tokens, invitations use timing-safe SHA-256 verification, and security events are written to `activity_logs`.
 
 ---
 
-## 2. Frontend Auth Route Restructuring
+## 2. Frontend Authentication Architecture (`(auth)` Route Group)
 
-### 2.1 Before
+### 2.1 Route Structure
 
 ```text
-nextjs/src/app/
-├── login/page.tsx
-├── register/page.tsx
-├── forget-password/page.tsx
-├── reset-password/page.tsx
-├── activate-account/page.tsx
-├── dashboard/
-├── posts/
-└── layout.tsx
+nextjs/src/app/(auth)/
+├── layout.tsx                  # Shared two-column auth layout & showcase carousel
+├── login/page.tsx              # /login
+├── register/page.tsx           # /register
+├── forget-password/page.tsx    # /forget-password
+├── reset-password/page.tsx     # /reset-password
+└── activate-account/page.tsx   # /activate-account
 ```
 
-Each page duplicated the left aside panel, animated fluted columns, `MotionConfig`, HSR logo, `ThemeSwitcher`, and two-column grid wrapper.
+Using the `(auth)` route group preserves clean root URLs (`/login`, `/register`, `/forget-password`, `/reset-password`, `/activate-account`) while keeping layout, branding, theme cycling, and animation wrappers in a single module.
 
-### 2.2 After
+### 2.2 Shared Layout (`nextjs/src/app/(auth)/layout.tsx`)
 
-```text
-nextjs/src/app/
-├── (auth)/
-│   ├── layout.tsx              # Shared reusable layout
-│   ├── login/page.tsx
-│   ├── register/page.tsx
-│   ├── forget-password/page.tsx
-│   ├── reset-password/page.tsx
-│   └── activate-account/page.tsx
-├── dashboard/
-├── posts/
-└── layout.tsx
-```
+- **Left Editorial Panel (`AuthAside`):** Renders `ArchitecturalVerticalGridAndGlow`, `ArchitecturalFlutedColumns`, a return-to-home action (`Kembali ke beranda`), and an interactive 5-slide **Editorial Showcase Carousel** (`AUTH_SLIDES`, advancing every `5,000 ms` and pausing on pointer hover or keyboard focus) with `aria-live="polite"` narration and slide indicator buttons:
+  1. `HSRTECH · Editor Tulisan` — *Tulis dan rapikan draf sebelum tayang*
+  2. `HSRTECH · Jadwal Tayang` — *Atur waktu terbit setiap tulisan*
+  3. `HSRTECH · Pratinjau` — *Periksa tampilan artikel sebelum terbit*
+  4. `HSRTECH · Tautan Slug` — *Bagikan tulisan dengan tautan pendek*
+  5. `HSRTECH · Statistik Baca` — *Pantau jumlah pembaca harian*
+- **Right Form Surface:** Centralizes `ThemeCycleButton`, `BrandLogo`, and a staggered `<main>` container keyed by `pathname` so nested pages handle only form inputs, Zod validation (`nextjs/src/lib/validations.ts`), `aria-live` validation announcements, and API submission.
+- **Login Page (`(auth)/login/page.tsx`):** Redirects already-authenticated sessions to `/dashboard`, validates email/password via `loginSchema`, clears stale SWR cache before setting the auth session, and does not embed hardcoded demo credentials inside client UI buttons.
 
-Using the `(auth)` route group **preserves all public URLs** (`/login`, `/register`, `/forget-password`, `/reset-password`, `/activate-account`).
+### 2.3 Client Device Signal (`nextjs/src/lib/api.ts`)
 
-### 2.3 Layout Responsibilities
-
-`nextjs/src/app/(auth)/layout.tsx` centralizes `MotionConfig`, the two-column grid, left aside panel, fluted columns, theme toggle, HSR logo, staggered `<main>` container, and `{children}`. Individual pages focus purely on form state, Zod validation, and API requests.
-
-### 2.4 Left Panel Content Map (At Time of Implementation)
-
-| Path | Panel `aria-label` | Heading | Small Label |
-|---|---|---|---|
-| `/login` | Informasi portal jurnal | Ubah gagasan teknis menjadi arsip jurnal yang terukur | Masuk · Meja Redaksi HSR Blog |
-| `/register` | Informasi pendaftaran penulis | Mulai menulis catatan rekayasa terbaik bersama tim Anda | POST /api/register · Sanctum Token |
-| `/forget-password` | Informasi pemulihan akun | Pulihkan akses ke meja redaksi dengan aman dan cepat | Pemulihan Akses · Verifikasi Email |
-| `/reset-password` | Informasi atur ulang kata sandi | Tetapkan kata sandi baru untuk kembali masuk ke ruang redaksi | POST /api/reset-password · Pemulihan Akun |
-| `/activate-account` | Informasi aktivasi undangan | Aktifkan undangan Anda dan mulai menulis di HSR Blog | Aktivasi Akun · Undangan Redaksi |
-
-The **Fill demo account** button resides directly beneath the login form because form state belongs to `/login` rather than the layout.
-
-### 2.5 Benefits
-
-- Single source of truth for auth layout and branding.
-- Any new route inside `(auth)` inherits the layout automatically.
-- Zero changes to public URLs or backend API contracts.
+`apiRequest()` generates and persists a client identifier (`hsr_device_id`) in `localStorage`, attaches it via the `X-Device-Id` request header as a secondary throttling signal, and surfaces HTTP `429` Problem Details cleanly to the UI notification layer.
 
 ---
 
-## 3. Multi-Key Rate Limiting
+## 3. Multi-Key Rate Limiting (`App\Support\AuthRateLimiter`)
 
 ### 3.1 Design Principles
 
-Rate limiting is implemented in `App\Support\AuthRateLimiter` rather than static route middleware because:
+Rate limiting is enforced inside `App\Support\AuthRateLimiter` rather than static route middleware so throttling matches each endpoint's security semantics:
 
-- **Login** must count **only failed attempts** and **clear identity counters on successful login**, which can only be determined after password verification.
-- **Register** and **forgot-password** count every request that passes input validation.
-- Each endpoint enforces multiple buckets simultaneously, checking availability prior to the action and recording hits afterward.
+- **Login** tracks **failed authentication attempts only** and resets the strict identity buckets upon successful login, determined after credential verification.
+- **Register** and **forgot-password** record hits after request validation succeeds.
+- Every endpoint checks all configured buckets prior to execution and fails fast with HTTP `429` (`application/problem+json`).
 
-### 3.2 Applied Rate Limit Matrix
+### 3.2 Rate Limit Matrix
 
-| Endpoint | Bucket | Key | Limit | Window | Counted |
+| Endpoint | Bucket | Cache Key | Limit | Window | Counted Requests |
 |---|---|---|---|---|---|
-| Login | Strict identity | `login:email:{normalized}` | 5 | 15 minutes | Failures only |
-| Login | Source + identity | `login:ip-email:{ip}\|{normalized}` | 5 | 15 minutes | Failures only |
-| Login | Loose source | `login:ip:{ip}` | 40 | 15 minutes | Failures only |
-| Register | Identity | `register:email:{normalized}` | 3 | 1 hour | All valid |
-| Register | Source + device | `register:ip-device:{ip}\|{device}` | 5 | 1 hour | All valid |
-| Register | Loose source | `register:ip:{ip}` | 20 | 1 hour | All valid |
-| Forgot Password | Identity hourly | `forgot:email-hour:{normalized}` | 3 | 1 hour | All valid |
-| Forgot Password | Identity daily | `forgot:email-day:{normalized}` | 5 | 24 hours | All valid |
-| Forgot Password | Source + identity | `forgot:ip-email:{ip}\|{normalized}` | 3 | 1 hour | All valid |
-| Forgot Password | Loose source | `forgot:ip:{ip}` | 15 | 1 hour | All valid |
+| `POST /api/login` | Strict identity | `login:email:{normalized}` | 5 | 15 minutes | Failures only |
+| `POST /api/login` | Source + identity | `login:ip-email:{ip}\|{normalized}` | 5 | 15 minutes | Failures only |
+| `POST /api/login` | Loose source | `login:ip:{ip}` | 40 | 15 minutes | Failures only |
+| `POST /api/register` | Identity | `register:email:{normalized}` | 3 | 1 hour | All valid |
+| `POST /api/register` | Source + device | `register:ip-device:{ip}\|{device}` | 5 | 1 hour | All valid |
+| `POST /api/register` | Loose source | `register:ip:{ip}` | 20 | 1 hour | All valid |
+| `POST /api/forgot-password` | Identity hourly | `forgot:email-hour:{normalized}` | 3 | 1 hour | All valid |
+| `POST /api/forgot-password` | Identity daily | `forgot:email-day:{normalized}` | 5 | 24 hours | All valid |
+| `POST /api/forgot-password` | Source + identity | `forgot:ip-email:{ip}\|{normalized}` | 3 | 1 hour | All valid |
+| `POST /api/forgot-password` | Loose source | `forgot:ip:{ip}` | 15 | 1 hour | All valid |
 
-### 3.3 Login Flow
+### 3.3 Endpoint Flows
 
-1. Validate request payload.
-2. `assertLoginAllowed()` checks all three buckets and immediately returns `429` if any limit is reached.
-3. On unknown email or invalid password: `recordLoginFailure()` increments all three buckets and returns generic `401` (preventing account enumeration).
-4. On valid login: `clearLoginFailures()` clears the `email` and `ip-email` buckets (intentionally keeping the global `ip` bucket intact so valid logins cannot reset spraying quotas across other accounts).
+1. **Login (`AuthController::login`):**
+   - `assertLoginAllowed()` checks all three login buckets before querying/verifying credentials and returns `429` if exceeded.
+   - Invalid email or password calls `recordLoginFailure()` and returns a generic `401` (`Email atau kata sandi yang Anda masukkan tidak sesuai.`) to prevent account enumeration.
+   - Valid password calls `clearLoginFailures()`, clearing `login:email:{normalized}` and `login:ip-email:{ip}|{normalized}` while intentionally keeping the global `login:ip:{ip}` counter intact against password spraying across accounts.
+2. **Registration (`AuthController::register`):**
+   - `hitRegistration()` runs after `RegisterRequest` validation using normalized email, client IP, and `X-Device-Id`.
+3. **Forgot Password (`AuthController::forgotPassword`):**
+   - `hitPasswordReset()` checks and increments all four buckets while always returning a generic `200 OK` response (`Jika alamat email Anda terdaftar dan aktif, tautan pengaturan ulang kata sandi telah dikirimkan ke kotak masuk email Anda.`) so neither `200` nor `429` leaks account existence.
 
-### 3.4 Registration Flow
+### 3.4 Identity Normalization, Device Key & IPv6 Masking
 
-`hitRegistration()` runs after validation using normalized email and the `X-Device-Id` header so Gmail/dot/plus aliases (`ab@gmail.com`, `a.b@gmail.com`, `ab+1@gmail.com`) share the same identity rate-limit bucket.
+- **Email Normalization (`normalizeEmail()`):** Trims and lowercases the address, strips `+tag` subaddressing, strips local-part dots for `gmail.com` / `googlemail.com`, and unifies `googlemail.com` to `gmail.com`:
 
-### 3.5 Forgot Password Flow
-
-`hitPasswordReset()` checks and increments all four buckets while always keeping the `200 OK` response message generic so neither `200` nor `429` leaks account existence.
-
-### 3.6 Identity Normalization
-
-`normalizeEmail()` trims/lowercases email addresses, strips `+tag` subaddressing, and removes local-part dots while unifying `googlemail.com` to `gmail.com`.
-
-| Input | Normalized Result |
+| Input | Normalized Key Identity |
 |---|---|
 | `A.B+1@googlemail.com` | `ab@gmail.com` |
 | `ab+promo@Gmail.com` | `ab@gmail.com` |
 | `penulis@hsrtech.id` | `penulis@hsrtech.id` |
 
-### 3.7 Device ID Header
+- **Device Header (`deviceKey()`):** Reads `X-Device-Id`, trims whitespace, caps length at 128 characters, and falls back to `'unknown'` when absent.
+- **IPv4 & IPv6 Aggregation (`ipKey()`):** IPv4 addresses are keyed directly; IPv6 addresses are masked to `/64` (`inet_pton` / `inet_ntop` zeroing the lower 64 host bits) so host-bit rotation within a single `/64` allocation shares one bucket.
 
-The frontend generates a persistent `hsr_device_id` in `localStorage` and attaches `X-Device-Id` via `apiRequest()` (`nextjs/src/lib/api.ts`) as a secondary rate-limit signal alongside IP-based buckets.
+### 3.5 HTTP `429` Error Contract
 
-### 3.8 IPv4 & IPv6 Aggregation
-
-- IPv4 addresses are tracked directly.
-- IPv6 addresses are masked to `/64` (`inet_pton`/`inet_ntop`) so rotating host bits within the same `/64` allocation cannot bypass limits.
-
-### 3.9 HTTP `429` Response Contract
-
-Rate limit errors return **RFC 9457 `application/problem+json`** from `laravel/bootstrap/app.php` with `Retry-After`, `X-RateLimit-Limit`, and `X-RateLimit-Remaining` headers preserved.
+In `laravel/bootstrap/app.php`, `ThrottleRequestsException` is rendered as **RFC 9457 `application/problem+json`** (`type`, `title`, `status`, `detail`, `instance`) while preserving `Retry-After`, `X-RateLimit-Limit`, and `X-RateLimit-Remaining` headers.
 
 ---
 
-## 4. Files Changed (Auth Hardening Scope)
+## 4. Account Lifecycle, Token & Password Security
 
-### 4.1 Backend (`laravel/`)
+- **Account Status Enforcement:** `AuthController::login` blocks non-active accounts with HTTP `403`:
+  - `pending_approval`: awaiting administrator approval.
+  - `invited`: invited account whose activation link has not been completed.
+  - `inactive`: account deactivated by an administrator.
+- **Strong Password Policy (`strongPasswordRules()` / `RegisterRequest`):** Registration, invitation activation, password reset, and profile password updates require at least **12 characters** containing uppercase letters, lowercase letters, digits, symbols (`[^A-Za-z0-9]`), and matching `password_confirmation`.
+- **Token Security & Hashing:**
+  - **Sanctum Bearer Tokens:** Issued on active login and invitation acceptance (`createToken('auth_token')->plainTextToken`) and revoked on `POST /api/logout`.
+  - **Invitation Tokens (`/api/invitations/verify`, `/api/invitations/accept`):** Stored as SHA-256 digests (`invitation_token`), validated with timing-safe `hash_equals()` and `invitation_expires_at` expiry checks, and cleared upon activation.
+  - **Password Reset Tokens (`/api/forgot-password`, `/api/reset-password`):** Stored hashed (`Hash::make`) in `password_reset_tokens` with a **60-minute TTL**, deleted after use, and immediately revoke all active Sanctum tokens (`$user->tokens()->delete()`).
+  - **Transparent Hash Upgrade:** Successful logins check `Hash::needsRehash($user->password)` to upgrade legacy hashes when cost factors change (`BCRYPT_ROUNDS`).
+- **Audit Logging & Login History:** Authentication events (`register`, `login`, `logout`, `invitation_accepted`, `forgot_password`, `reset_password`, `password_updated`) are logged via `ActivityLog::record()`, and `GET /api/profile/login-history` exposes the user's 5 most recent `login` records (`ip_address`, `user_agent`, `created_at`).
 
-| File | Change |
+---
+
+## 5. Authentication Component & File Reference
+
+### 5.1 Backend (`laravel/`)
+
+| File | Responsibility |
 |---|---|
-| `app/Support/AuthRateLimiter.php` | Added multi-key limiter, email normalization, IPv6 `/64` aggregation, device key handling, and `429` emission. |
-| `app/Http/Controllers/Api/AuthController.php` | Injected `AuthRateLimiter` across `login`, `register`, and `forgotPassword`. |
-| `bootstrap/app.php` | Preserved rate-limit headers and forwarded exception details in `429` responses. |
-| `tests/Feature/AuthRateLimitTest.php` | Added 4 feature tests covering login throttling, failure reset, email alias normalization, and forgot-password throttling. |
+| `app/Support/AuthRateLimiter.php` | Multi-key rate-limit buckets, email alias normalization, IPv6 `/64` aggregation, `X-Device-Id` key handling, and `429` emission. |
+| `app/Http/Controllers/Api/AuthController.php` | Registration, login status guards, logout, invitation verification/activation, password reset, profile/password updates, and login history. |
+| `app/Http/Requests/LoginRequest.php` | Validation rules and Indonesian messages for login payloads. |
+| `app/Http/Requests/RegisterRequest.php` | Validation rules enforcing unique emails and 12-character complex passwords. |
+| `bootstrap/app.php` | Unified RFC 9457 `application/problem+json` exception rendering preserving rate-limit response headers. |
+| `routes/api.php` | Public auth routes (`/register`, `/login`, `/invitations/*`, `/forgot-password`, `/reset-password`) and `auth:sanctum` protected profile routes. |
+| `tests/Feature/AuthTest.php` | End-to-end feature tests for auth lifecycle, strong passwords, invitations, password reset, login history, avatar upload, and Resend mailer integration. |
+| `tests/Feature/AuthRateLimitTest.php` | Feature tests for login failure throttling, counter reset on login success, Gmail alias deduplication, and generic forgot-password throttling. |
 
-### 4.2 Frontend (`nextjs/`)
+### 5.2 Frontend (`nextjs/`)
 
-| File | Change |
+| File | Responsibility |
 |---|---|
-| `src/app/(auth)/layout.tsx` | Added shared auth layout and left-panel content mapping. |
-| `src/app/(auth)/login/page.tsx` | Migrated to route group layout. |
-| `src/app/(auth)/register/page.tsx` | Migrated to route group layout. |
-| `src/app/(auth)/forget-password/page.tsx` | Migrated to route group layout. |
-| `src/app/(auth)/reset-password/page.tsx` | Migrated to route group layout (`Suspense` preserved). |
-| `src/app/(auth)/activate-account/page.tsx` | Migrated to route group layout (`Suspense` preserved). |
-| `src/lib/api.ts` | Added `X-Device-Id` header injection and `429` fallback handling. |
+| `src/app/(auth)/layout.tsx` | Shared `(auth)` route-group layout with `AUTH_SLIDES` showcase carousel, `ArchitecturalFlutedColumns`, `ThemeCycleButton`, `BrandLogo`, and `MotionConfig`. |
+| `src/app/(auth)/login/page.tsx` | Login view with Zod validation, accessible error announcements, and SWR cache reset on login. |
+| `src/app/(auth)/register/page.tsx` | Self-registration form handling `pending_approval` feedback and `422`/`429` errors. |
+| `src/app/(auth)/forget-password/page.tsx` | Password reset request form with `429` countdown feedback. |
+| `src/app/(auth)/reset-password/page.tsx` | Token-based password reset form wrapped in `Suspense` for search parameter handling. |
+| `src/app/(auth)/activate-account/page.tsx` | Invitation verification and account activation form wrapped in `Suspense`. |
+| `src/lib/api.ts` | Centralized API wrapper attaching `Accept: application/json`, Bearer token, `X-Device-Id`, and RFC 9457 error normalization. |
 
 ---
 
-## 5. Verification Summary
+## 6. Verification & Operational Notes
 
-- Backend (`php artisan test`, `./vendor/bin/pint`): passed (45 tests, 1,512 assertions).
-- Manual `curl` verification: confirmed `401` x5 → `429` on login and `200` x3 → `429` on forgot-password.
-- Playwright mobile viewport check (390 px): zero horizontal overflow across all five auth routes.
-- Frontend build checks (`tsc --noEmit`, `eslint`, `prettier --check`, `npm run build`): passed with zero warnings.
-
----
-
-## 6. Security Notes & Recommendations
-
-1. Move cache counters to Redis before deploying across multiple backend nodes (`CACHE_STORE=database` works across workers on a single host).
-2. Configure `TrustProxies` if placing an external CDN/load balancer ahead of FrankenPHP so `X-Forwarded-For` preserves real client IPs.
-3. Treat `X-Device-Id` strictly as a secondary signal alongside server-side IP/identity buckets.
-4. Consider extending dedicated throttles to `/invitations/accept` and `/reset-password` token verification, plus progressive MFA/CAPTCHA and new-device login alerts for production hardening.
+- **Automated Verification:** Covered by `php artisan test` (`AuthTest.php`, `AuthRateLimitTest.php`), the Pest backend integration suite (`44/44` tests passing), Playwright browser E2E suite (`22/22` passing), and security header/SAST/DAST checks summarized in [SUMMARY-REPORT.md](./testing/SUMMARY-REPORT.md).
+- **Single-Host vs Multi-Node Rate Limiting:** The Docker backend runs `CACHE_STORE=apcu` on a single FrankenPHP container; scale-out deployments across multiple backend nodes should switch `CACHE_STORE` to Redis so rate-limit buckets remain globally consistent.
+- **Reverse Proxy IP Forwarding:** Configure Laravel `TrustProxies` if placing an external CDN or load balancer ahead of FrankenPHP so `X-Forwarded-For` resolves the real client IP for `AuthRateLimiter::ipKey()`.
+- **Client Signal Boundaries:** `X-Device-Id` is treated strictly as a supplementary signal alongside server-side IP and normalized identity buckets. Dedicated throttles on `/api/invitations/accept` and `/api/reset-password` token verification, plus optional MFA for admin accounts, can be layered cleanly if public traffic scales further.
 
 ---
 
