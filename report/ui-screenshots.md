@@ -87,3 +87,24 @@ Focused layout (`max-w-4xl`) combining biodata editing, compact 1:1 avatar uploa
 Live architecture diagrams, stack notes, and endpoint directory integrated inside the authenticated dashboard shell.
 
 ![Dashboard About](./screenshots/14-dashboard-about.png)
+
+---
+
+## 5. Transactional Email Templates (Resend API)
+
+Rendered Blade email templates dispatched via `ResendHttpTransport` (`MailDispatcher`) for onboarding, approval, and account recovery workflows.
+
+### 5.1 Registration Pending Approval (`emails.registration-pending`)
+Confirmation email dispatched immediately upon `/register` submission notifying the applicant that their `pending_approval` account awaits administrator review.
+
+![Registration Pending Email](./screenshots/15-email-registration-pending.png)
+
+### 5.2 Account Approved (`emails.user-approved`)
+Activation confirmation email dispatched after an administrator approves a pending author in `/dashboard/users`, providing a direct sign-in link to `/login`.
+
+![Account Approved Email](./screenshots/16-email-account-approved.png)
+
+### 5.3 Password Reset (`emails.password-reset`)
+Recovery email dispatched on `/forgot-password` containing a single-use 60-minute hashed reset link to `/reset-password`.
+
+![Password Reset Email](./screenshots/17-email-password-reset.png)

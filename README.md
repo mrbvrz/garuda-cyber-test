@@ -43,12 +43,12 @@ garuda-cyber-test/
 │       └── lib/                     # `api.ts`, `auth.ts`, `swr.ts`, `validations.ts`, `types.ts`
 ├── report/                          # Technical documentation, SVG ERDs, UI gallery & QA reports
 │   ├── diagrams/                    # Rendered ERD SVGs (`erd-core-domain.svg`, `erd-infrastructure.svg`)
-│   ├── screenshots/                 # Captured UI screens (`01-home.png` .. `14-dashboard-about.png`)
+│   ├── screenshots/                 # Captured UI & email screens (`01-home.png` .. `17-email-password-reset.png`)
 │   ├── testing/                     # Generated test, load, Lighthouse & ZAP security reports
 │   │   └── zap/                     # OWASP ZAP JSON/HTML/log baseline scan artifacts
 │   ├── auth-hardening-report.md     # Auth architecture, rate limits & evaluator credentials list
 │   ├── database-schema-report.md    # Full 13-table PostgreSQL schema guide & SVG ERDs
-│   └── ui-screenshots.md            # Visual showcase of all 14 application routes
+│   └── ui-screenshots.md            # Visual showcase of 14 application routes & 3 email templates
 ├── scripts/
 │   ├── run-all-tests.sh             # Master test orchestrator -> outputs to `/report/testing`
 │   └── generate-reports.js          # Consolidated Markdown summary & report builder
@@ -165,7 +165,7 @@ bash tests/Security/security-scan.sh
 |---|---|
 | [database-schema-report.md](./report/database-schema-report.md) | Complete PostgreSQL `hsr_blog` schema reference across all 13 tables, foreign keys, B-Tree indexes, model behavior & SVG ERDs ([Core ERD](./report/diagrams/erd-core-domain.svg), [Infrastructure ERD](./report/diagrams/erd-infrastructure.svg)) |
 | [auth-hardening-report.md](./report/auth-hardening-report.md) | `(auth)` route group layout, multi-key rate limiting (`AuthRateLimiter`), RFC 9457 `429` contracts, and evaluator account directory |
-| [ui-screenshots.md](./report/ui-screenshots.md) | Annotated visual showcase of all **14 captured UI screens** across public, auth, dashboard, user management, history, and profile routes |
+| [ui-screenshots.md](./report/ui-screenshots.md) | Annotated visual showcase of all **17 captured screens** across 14 application routes and 3 transactional email templates |
 
 ### Automated QA & Security Test Reports (`/report/testing`)
 
