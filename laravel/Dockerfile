@@ -16,7 +16,8 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-interaction --no-progress
 
 COPY . .
-RUN composer dump-autoload --no-dev --optimize --classmap-authoritative --no-interaction
+RUN composer dump-autoload --no-dev --optimize --classmap-authoritative --no-interaction \
+    && cp vendor/laravel/octane/src/Commands/stubs/frankenphp-worker.php public/frankenphp-worker.php
 
 # ---- Runtime ----------------------------------------------------------------
 FROM base AS runtime
