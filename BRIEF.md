@@ -1,7 +1,5 @@
 # TECHNICAL TES — PT GARUDA CYBER INDONESIA
 
-> Dokumen ini merupakan hasil konversi dari berkas asli `Technical Tes - Programmer 2026 (1).pdf`.
-
 Bangun sebuah aplikasi web sederhana dengan fitur-fitur berikut:
 
 ---

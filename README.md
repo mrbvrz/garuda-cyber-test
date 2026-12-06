@@ -64,7 +64,7 @@ garuda-cyber-test/
 ├── PRD.md                           # Product requirements & user stories
 ├── RULES.md                         # Engineering & HTTP status code standards
 ├── TASKS.md                         # Completed phased roadmap
-├── TECHNICAL_TEST.md                # Official technical assignment specification
+├── BRIEF.md                         # Official PT Garuda Cyber Indonesia project brief
 └── README.md
 ```
 

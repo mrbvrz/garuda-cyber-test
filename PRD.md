@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD) — Garuda Cyber Post Management App
 
-> **Primary Reference:** [TECHNICAL_TEST.md](./TECHNICAL_TEST.md)  
+> **Primary Reference:** [BRIEF.md](./BRIEF.md)  
 > **Required Stack:** Laravel (REST API + Sanctum) & Next.js App Router (TypeScript + Tailwind CSS + DaisyUI)  
 > **Database:** MySQL or PostgreSQL (via Laravel Migrations)
 
@@ -186,6 +186,6 @@ Keep UI clean and cohesive using DaisyUI + Tailwind CSS:
    - `/nextjs` — Next.js App Router + Tailwind/DaisyUI source and `.env.example`.
 2. **Documentation:**
    - Root `README.md` covering prerequisites, local and Docker setup, API overview, and technical notes.
-   - Supporting project docs (`TECHNICAL_TEST.md`, `PRD.md`, `RULES.md`, `AGENTS.md`, `ARCHITECTURE.md`, `TASKS.md`).
+   - Supporting project docs (`BRIEF.md`, `PRD.md`, `RULES.md`, `AGENTS.md`, `ARCHITECTURE.md`, `TASKS.md`).
 3. **Bonus:**
    - Root `docker-compose.yml` running PostgreSQL, Laravel (FrankenPHP), and Next.js (standalone behind Caddy) via `docker compose up --build`.

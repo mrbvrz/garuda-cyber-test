@@ -12,7 +12,7 @@ Before starting work, agents must read the relevant documents from the map below
 
 | Document | Purpose | When to Read |
 |---|---|---|
-| [TECHNICAL_TEST.md](./TECHNICAL_TEST.md) | Official Markdown transcription of the test PDF | When verifying mandatory scope & submission requirements |
+| [BRIEF.md](./BRIEF.md) | Official PT Garuda Cyber Indonesia project brief | When verifying mandatory scope & submission requirements |
 | [PRD.md](./PRD.md) | User stories, functional specs, data model, & UX spec | Before designing or implementing any feature |
 | [RULES.md](./RULES.md) | Hard constraints, status code contracts, backend/frontend coding standards | Every session before writing or reviewing code |
 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Sequence/flow diagrams, directory layout, JSON API contracts, Docker topology | Before modifying APIs, architecture, or Docker Compose |
@@ -25,7 +25,7 @@ Before starting work, agents must read the relevant documents from the map below
 ```text
 garuda-cyber-test/
 ├── .agents/rules/project-rules.md   # Automated agent rules
-├── TECHNICAL_TEST.md                # Markdown copy of the assignment PDF
+├── BRIEF.md                         # Official PT Garuda Cyber Indonesia project brief
 ├── PRD.md                           # Product Requirements Document
 ├── RULES.md                         # Engineering & API standards
 ├── AGENTS.md                        # Agent operational guide (this file)
@@ -127,4 +127,4 @@ docker compose down
 - Perform pagination on the client side after fetching all rows from the database.
 - Allow users to edit or delete another user's posts (either via API gaps or weak backend authorization).
 - Ignore `422` validation errors or `401`/`403` authorization errors in the Next.js interface.
-- Modify the assignment specification in `TECHNICAL_TEST.md`.
+- Modify the assignment specification in `BRIEF.md` without explicit request.
